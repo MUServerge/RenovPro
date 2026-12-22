@@ -1,59 +1,111 @@
-/* eslint-disable @next/next/no-img-element */
 import GLPhoto from "@/components/site/GLPhoto";
+import OpenNow, { Hours } from "@/components/site/OpenNow";
 import Reveal from "@/components/site/Reveal";
+import ShowroomTour from "@/components/site/ShowroomTour";
 import { CONTACT } from "@/components/site/data";
-import { Cta, PageHero, Rail, pad } from "@/components/site/ui";
+import { Cta, Rail } from "@/components/site/ui";
+import Link from "next/link";
 
 export const metadata = { title: "Showroom" };
 
 export default function ShowroomPage() {
+  const [street, city] = CONTACT.address.split(", ");
   return (
     <>
-      <PageHero ghost="Showroom" title="Découvrez le showroom Renov PRO" img="show-2">
-        Un espace pensé pour imaginer, comparer et concevoir des intérieurs haut de gamme sur mesure.
-      </PageHero>
-
-      <section className={`${pad} bg-white`}>
+      {/* first screen */}
+      <section className="rp-dark relative overflow-hidden px-5 pb-14 pt-[120px] lg:min-h-screen lg:px-[6vw] lg:pb-0 lg:pt-[72px]">
         <Rail label="Showroom" />
-        <div className="grid items-start gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-[5vw]">
+        <span className="rp-ghost !left-[4vw] !top-[84px] lg:!top-[13vh]">Showroom</span>
+        <div className="relative grid items-center gap-10 lg:min-h-[calc(100vh-72px)] lg:grid-cols-[1fr_1.1fr] lg:gap-[5vw]">
+          <div>
+            <OpenNow className="rp-rise mb-6 text-white" />
+            <h1 className="text-[12vw] font-extrabold leading-[1.02] tracking-[-0.01em] lg:text-[5.2vw]">
+              <span className="rp-line">
+                <span>Le showroom</span>
+              </span>
+              <span className="rp-line">
+                <span className="text-rp-clay">Renov PRO</span>
+              </span>
+            </h1>
+            <p className="rp-rise mt-6 max-w-md border-l-2 border-rp-clay pl-4 text-white/75 lg:text-lg">
+              Un espace pensé pour imaginer, comparer et concevoir des intérieurs haut de gamme sur mesure.
+            </p>
+            <div className="rp-rise mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" className="rp-btn">
+                Voir l&apos;itinéraire
+              </a>
+              <a href="#infos" className="text-sm font-bold underline decoration-rp-clay decoration-2 underline-offset-8">
+                Horaires et adresse ↓
+              </a>
+            </div>
+          </div>
+          <div className="relative">
+            <GLPhoto
+              src="/site/show-1.jpg"
+              alt="Façade du showroom Renov PRO"
+              data-zoom="/site/show-1.jpg"
+              data-zoom-label="Façade du showroom"
+              className="aspect-[1300/925]"
+              eager
+            />
+            <p className="absolute -bottom-px left-0 bg-rp-night px-4 py-3 text-xs font-bold lg:text-sm">
+              {street}
+              <span className="block font-semibold text-white/60">{city}</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* what is inside */}
+      <section className="relative bg-rp-cream px-5 py-16 lg:px-[6vw] lg:py-[12vh]">
+        <Rail label="À découvrir" />
+        <Reveal>
+          <p className="max-w-3xl text-2xl font-extrabold leading-snug lg:mb-[4vh] lg:text-[2.6vw] lg:leading-[1.2]">
+            Découvrez un espace dédié aux matériaux haut de gamme, à l&apos;inspiration et à l&apos;accompagnement personnalisé pour vos
+            rénovations.
+          </p>
+        </Reveal>
+        <ShowroomTour />
+      </section>
+
+      {/* practical */}
+      <section id="infos" className="rp-dark relative scroll-mt-20 px-5 py-16 lg:px-[6vw] lg:py-[14vh]">
+        <Rail label="Infos pratiques" />
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-[8vw]">
           <Reveal>
-            <GLPhoto src="/site/show-1.jpg" alt="Façade du showroom Renov PRO" data-zoom="/site/show-1.jpg" data-zoom-label="Showroom Renov PRO" className="aspect-[1300/925]" eager />
+            <p className="mb-5 flex items-center gap-4 text-sm font-bold text-white/60">
+              <span className="h-0.5 w-10 bg-rp-clay" />
+              Adresse
+            </p>
+            <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" data-cursor="Plan" className="group block">
+              <span className="block text-3xl font-extrabold leading-tight transition group-hover:text-rp-clay lg:text-[3.4vw]">{street}</span>
+              <span className="mt-2 block text-xl font-semibold text-white/60 lg:text-[1.7vw]">{city}</span>
+            </a>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" className="rp-btn">
+                Voir l&apos;itinéraire
+              </a>
+              <Link href="/site/contact" className="rp-btn-line">
+                Prendre rendez-vous
+              </Link>
+            </div>
+            <p className="mt-10 text-sm text-white/60">
+              Une question avant de venir ?{" "}
+              <a href={CONTACT.phoneFixedHref} className="font-bold text-white underline decoration-rp-clay decoration-2 underline-offset-4">
+                {CONTACT.phoneFixed}
+              </a>
+            </p>
           </Reveal>
           <Reveal delay={120}>
-            <p className="text-lg leading-relaxed text-rp-ink/80">
-              Découvrez un espace dédié aux matériaux haut de gamme, à l&apos;inspiration et à l&apos;accompagnement personnalisé
-              pour vos rénovations.
-            </p>
-            <ul className="mt-6 space-y-2 font-bold">
-              {["Matières & détails", "Conception personnalisée", "Signature Renov PRO"].map((x) => (
-                <li key={x} className="flex items-center gap-3">
-                  <span className="h-2 w-2 rounded-full bg-rp-blush" />
-                  {x}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 border-[3px] border-rp-clay p-6">
-              <p className="font-extrabold">{CONTACT.address}</p>
-              <dl className="mt-4">
-                {CONTACT.hours.map(([d, h]) => (
-                  <div key={d} className="flex justify-between border-t border-rp-ink/10 py-2.5">
-                    <dt>{d}</dt>
-                    <dd className="font-bold tabular-nums">{h}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <p className="flex items-center gap-4 text-sm font-bold text-white/60">
+                <span className="h-0.5 w-10 bg-rp-clay" />
+                Horaires
+              </p>
+              <OpenNow />
             </div>
-            <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" className="rp-btn mt-7">
-              Voir l&apos;itinéraire
-            </a>
+            <Hours rows={CONTACT.hours} />
           </Reveal>
-        </div>
-        <div className="mt-10 grid gap-3 sm:grid-cols-3 lg:mt-14 lg:gap-4">
-          {["show-2", "show-3", "show-4"].map((img, n) => (
-            <Reveal key={img} delay={n * 100}>
-              <GLPhoto src={`/site/${img}.jpg`} alt="Intérieur du showroom Renov PRO" data-zoom={`/site/${img}.jpg`} data-zoom-label="Showroom Renov PRO" className="aspect-[4/3]" />
-            </Reveal>
-          ))}
         </div>
       </section>
 
