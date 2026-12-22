@@ -28,7 +28,7 @@ export default function SiteNav() {
       <div className="flex h-[72px] items-center justify-between px-5 lg:px-[6vw]">
         <a href="#top" aria-label="Renov PRO — accueil">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/site/logo.png" alt="Renov PRO — Toujours à vos côtés" className="h-12 w-auto invert" />
+          <img src="/site/logo.png" alt="Renov PRO — Toujours à vos côtés" className="h-[62px] w-auto invert" />
         </a>
         <nav className="hidden items-center gap-7 text-[13px] font-semibold lg:flex">
           {LINKS.map(([href, label]) => (
@@ -41,9 +41,11 @@ export default function SiteNav() {
           <a href={CONTACT.phoneFixedHref} className="hidden text-sm font-bold xl:block">
             {CONTACT.phoneFixed}
           </a>
-          <a href="#contact" className="rp-btn hidden !py-2.5 sm:block">
-            Nous contacter
-          </a>
+          <span className="hidden sm:block">
+            <a href="#contact" className="rp-btn !py-2.5">
+              Nous contacter
+            </a>
+          </span>
           <button type="button" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="grid h-10 w-10 place-items-center lg:hidden">
             <span className="relative block h-3 w-6">
               <span className={`absolute left-0 h-0.5 w-6 bg-current transition ${open ? "top-1.5 rotate-45" : "top-0"}`} />
