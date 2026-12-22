@@ -376,9 +376,8 @@ html:has(.rp) body {
   position: relative;
   transform-style: preserve-3d;
 }
-.rp-deck img {
+.rp-deck > .rp-gl {
   position: absolute;
-  object-fit: cover;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
   opacity: 0;
   transition:
@@ -406,7 +405,7 @@ html:has(.rp) body {
   height: 44%;
   transform: translate3d(0, 70px, 110px);
 }
-.rp-deck-on img {
+.rp-deck-on > .rp-gl {
   opacity: 1;
 }
 .rp-deck-on .rp-deck-a {
@@ -435,4 +434,86 @@ html:has(.rp) body {
 }
 .rp-deck-on .rp-deck-tag {
   opacity: 1;
+}
+
+/* WebGL photos (gl.ts / GLPhoto.tsx) */
+:where(.rp-gl) {
+  position: relative;
+}
+.rp-gl {
+  overflow: hidden;
+}
+.rp-gl > img,
+.rp-gl > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rp-gl > canvas {
+  pointer-events: none;
+}
+/* the canvas takes over once WebGL runs; the image stays as the fallback */
+.rp-has-gl .rp-gl:not(.rp-gl-off) > img {
+  opacity: 0 !important;
+  clip-path: none !important;
+}
+.rp-gl-off > canvas,
+html:not(.rp-has-gl) .rp-gl > canvas {
+  display: none;
+}
+
+/* desktop pointer */
+.rp-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: rgb(var(--rp-a));
+  opacity: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  transition:
+    width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    margin 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.2s;
+}
+.rp-cursor::after {
+  content: attr(data-label);
+  font-size: 11px;
+  font-weight: 700;
+  color: #131313;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.rp-cursor-link {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgb(var(--rp-a));
+}
+.rp-cursor-big {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+}
+.rp-cursor-big::after {
+  opacity: 1;
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .rp-cursor {
+    display: none;
+  }
+}
+.rp-has-cursor [data-zoom],
+.rp-has-cursor [data-cursor] {
+  cursor: none;
 }

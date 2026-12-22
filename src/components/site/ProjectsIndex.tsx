@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import GLPhoto from "./GLPhoto";
 import Tilt from "./Tilt";
 import { PROJECTS } from "./data";
 
@@ -59,10 +60,10 @@ export default function ProjectsIndex() {
             const on = n === active;
             return (
               <Tilt key={x.key} max={8} className={`absolute inset-0 transition-opacity duration-500 ${on ? "" : "pointer-events-none opacity-0"}`}>
-                <Link href={`/site/realisations/${x.key}`} aria-hidden={!on} tabIndex={-1} className={`rp-deck block h-full ${on ? "rp-deck-on" : ""}`}>
-                  <img src={`/site/${x.key}-2.jpg`} alt="" loading={n ? "lazy" : undefined} className="rp-deck-b" />
-                  <img src={`/site/${x.key}-1.jpg`} alt={x.caps[0]} loading={n ? "lazy" : undefined} className="rp-deck-a" />
-                  <img src={`/site/${x.key}-3.jpg`} alt="" loading={n ? "lazy" : undefined} className="rp-deck-c" />
+                <Link href={`/site/realisations/${x.key}`} aria-hidden={!on} tabIndex={-1} data-cursor="Voir" className={`rp-deck block h-full ${on ? "rp-deck-on" : ""}`}>
+                  <GLPhoto src={`/site/${x.key}-2.jpg`} alt="" eager={!n} className="rp-deck-b" />
+                  <GLPhoto src={`/site/${x.key}-1.jpg`} alt={x.caps[0]} eager={!n} className="rp-deck-a" />
+                  <GLPhoto src={`/site/${x.key}-3.jpg`} alt="" eager={!n} className="rp-deck-c" />
                   <span className="rp-deck-tag">
                     <span className="text-rp-clay">{num(n)}</span> Voir le projet →
                   </span>
@@ -83,7 +84,7 @@ export default function ProjectsIndex() {
             <div className="rp-noscroll -mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5">
               {[1, 2, 3].map((k) => (
                 <Link key={k} href={`/site/realisations/${x.key}`} className="relative aspect-[4/5] w-[72vw] shrink-0 snap-center sm:w-[42vw]">
-                  <img src={`/site/${x.key}-${k}.jpg`} alt={x.caps[k - 1]} loading={n ? "lazy" : undefined} className="h-full w-full object-cover" />
+                  <GLPhoto src={`/site/${x.key}-${k}.jpg`} alt={x.caps[k - 1]} className="h-full" />
                   <span className="absolute bottom-0 left-0 bg-rp-night/80 px-2.5 py-1 text-[11px] font-semibold">{x.caps[k - 1]}</span>
                 </Link>
               ))}

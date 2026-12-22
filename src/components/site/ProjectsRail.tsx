@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import GLPhoto from "./GLPhoto";
 import { PROJECTS } from "./data";
 
 // Desktop: vertical scroll drives a horizontal rail. Mobile: native swipe.
@@ -78,14 +79,14 @@ export default function ProjectsRail() {
               </div>
               <figure className="relative order-1 h-[52vh] overflow-hidden lg:order-2 lg:h-[64vh]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/site/${p.key}-1.jpg`} alt={p.caps[0]} loading="lazy" className="h-full w-full object-cover" />
+                <GLPhoto src={`/site/${p.key}-1.jpg`} alt={p.caps[0]} className="h-full" />
                 <figcaption className="absolute bottom-0 left-0 bg-rp-night/80 px-3 py-1.5 text-xs font-semibold">{p.caps[0]}</figcaption>
               </figure>
               <div className="order-3 grid grid-cols-2 gap-4 lg:grid-cols-1 lg:gap-[2vw]">
                 {[2, 3].map((k) => (
                   <figure key={k} className="relative h-[24vh] overflow-hidden lg:h-auto">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/site/${p.key}-${k}.jpg`} alt={p.caps[k - 1]} loading="lazy" className="h-full w-full object-cover lg:absolute lg:inset-0" />
+                    <GLPhoto src={`/site/${p.key}-${k}.jpg`} alt={p.caps[k - 1]} className="h-full lg:!absolute lg:inset-0" />
                     <figcaption className="absolute bottom-0 left-0 bg-rp-night/80 px-2.5 py-1 text-[11px] font-semibold">{p.caps[k - 1]}</figcaption>
                   </figure>
                 ))}

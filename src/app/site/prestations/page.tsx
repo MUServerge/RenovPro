@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
+import GLPhoto from "@/components/site/GLPhoto";
 import Reveal from "@/components/site/Reveal";
-import Tilt from "@/components/site/Tilt";
 import ServiceIndex from "@/components/site/ServiceIndex";
 import VideoReel from "@/components/site/VideoReel";
 import { CONTACT, SERVICES } from "@/components/site/data";
@@ -46,20 +46,21 @@ export default function ServicesPage() {
                 </Reveal>
 
                 <Reveal delay={120}>
-                  <Tilt className={s.clip ? "pb-10 pr-[18%]" : ""} max={7}>
-                    <div
+                  <div className={`relative ${s.clip ? "pb-10 pr-[18%]" : ""}`}>
+                    <GLPhoto
+                      src={`/site/${s.img}.jpg`}
+                      alt={s.name}
+                      eager={!n}
                       data-zoom={`/site/${s.img}.jpg`}
                       data-zoom-label={s.name}
-                      className={`rp-zoom ${s.img === "svc-pu" ? "max-w-[358px]" : "aspect-[4/5]"}`}
-                    >
-                      <img src={`/site/${s.img}.jpg`} alt={s.name} loading={n ? "lazy" : undefined} className="h-full w-full object-cover" />
-                    </div>
+                      className={s.img === "svc-pu" ? "aspect-[358/301] max-w-[358px]" : "aspect-[4/5]"}
+                    />
                     {s.clip && (
                       <div
                         data-zoom={`/site/video/${s.clip}.mp4`}
                         data-zoom-video
                         data-zoom-label={s.name}
-                        className="rp-pop absolute -bottom-10 -right-[22%] w-[46%] border-[6px] border-rp-cream shadow-2xl"
+                        className="absolute bottom-0 right-0 w-[38%] border-[6px] border-rp-cream shadow-2xl"
                       >
                         <video
                           autoPlay
@@ -75,7 +76,7 @@ export default function ServicesPage() {
                         </video>
                       </div>
                     )}
-                  </Tilt>
+                  </div>
                 </Reveal>
               </article>
             ))}

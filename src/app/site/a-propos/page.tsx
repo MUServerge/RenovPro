@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Parallax from "@/components/site/Parallax";
+import GLPhoto from "@/components/site/GLPhoto";
 import Reveal from "@/components/site/Reveal";
-import Tilt from "@/components/site/Tilt";
 import { TEAM } from "@/components/site/data";
 import { AboutText, Review } from "@/components/site/sections";
 import { Cta, Head, PageHero, Rail, pad } from "@/components/site/ui";
@@ -39,11 +39,9 @@ export default function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={120} className="relative pb-16 pr-10 sm:pr-20">
-            <div className="rp-zoom">
-              <img src="/site/in-1.jpg" alt="Cuisine sur mesure réalisée par Renov PRO" className="w-full" />
-            </div>
+            <GLPhoto src="/site/in-1.jpg" alt="Cuisine sur mesure réalisée par Renov PRO" className="aspect-[4/3]" eager />
             <Parallax speed={50} className="absolute bottom-0 right-0 w-[45%]">
-              <img src="/site/in-2.jpg" alt="Parquet et bibliothèque sur mesure" className="w-full border-[6px] border-white shadow-xl" />
+              <GLPhoto src="/site/in-2.jpg" alt="Parquet et bibliothèque sur mesure" className="aspect-[3/4] border-[6px] border-white shadow-xl" />
             </Parallax>
           </Reveal>
         </div>
@@ -58,16 +56,7 @@ export default function AboutPage() {
           {TEAM.map((m, n) => (
             <li key={n}>
               <Reveal delay={(n % 4) * 80}>
-                <Tilt>
-                  <div className="rp-zoom aspect-[4/5] bg-white">
-                    <img
-                      src={`/site/team-${n + 1}.jpg`}
-                      alt={`${m.name}, ${m.role}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover grayscale transition-[filter] duration-500 hover:grayscale-0"
-                    />
-                  </div>
-                </Tilt>
+                <GLPhoto src={`/site/team-${n + 1}.jpg`} alt={`${m.name}, ${m.role}`} className="aspect-[4/5] bg-white" />
                 <p className="mt-4 border-l-4 border-rp-clay pl-3 text-xl font-extrabold">{m.name}</p>
                 <p className="pl-4 text-sm text-rp-mute">{m.role}</p>
               </Reveal>

@@ -54,7 +54,10 @@ export default function Story() {
   const jump = (i: number) => {
     const el = wrap.current!;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + ((i + 0.55) / SEGMENTS) * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
+    const y = top + ((i + 0.55) / SEGMENTS) * (el.offsetHeight - window.innerHeight);
+    const lenis = (window as unknown as { __lenis?: { scrollTo(y: number): void } }).__lenis;
+    if (lenis) lenis.scrollTo(y);
+    else window.scrollTo({ top: y, behavior: "smooth" });
   };
 
   return (

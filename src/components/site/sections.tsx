@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Reveal from "./Reveal";
-import Tilt from "./Tilt";
+import GLPhoto from "./GLPhoto";
 
 // The one Google review quoted on renovprofrance.fr.
 export function Review() {
@@ -46,14 +46,10 @@ export function SiteShots() {
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
       {SITE_SHOTS.map(([img, cap], n) => (
         <Reveal key={img} delay={(n % 5) * 70}>
-          <Tilt>
-            <figure data-zoom={`/site/${img}.jpg`} data-zoom-label={cap} className="relative aspect-[3/4] [transform-style:preserve-3d]">
-              <div className="rp-zoom h-full">
-                <img src={`/site/${img}.jpg`} alt={cap} loading="lazy" className="h-full w-full object-cover" />
-              </div>
-              <figcaption className="rp-pop absolute bottom-0 left-0 bg-white px-3 py-1.5 text-xs font-bold">{cap}</figcaption>
-            </figure>
-          </Tilt>
+          <figure className="relative">
+            <GLPhoto src={`/site/${img}.jpg`} alt={cap} data-zoom={`/site/${img}.jpg`} data-zoom-label={cap} className="aspect-[3/4]" />
+            <figcaption className="pointer-events-none absolute bottom-0 left-0 bg-white px-3 py-1.5 text-xs font-bold">{cap}</figcaption>
+          </figure>
         </Reveal>
       ))}
     </div>

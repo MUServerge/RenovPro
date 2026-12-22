@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Open_Sans } from "next/font/google";
 import SiteFooter from "@/components/site/SiteFooter";
+import Cursor from "@/components/site/Cursor";
 import SiteNav from "@/components/site/SiteNav";
+import SmoothScroll from "@/components/site/SmoothScroll";
 import ZoomLayer from "@/components/site/ZoomLayer";
 import "./site.css";
 
@@ -28,6 +30,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main>{children}</main>
       <SiteFooter />
       <ZoomLayer />
+      <SmoothScroll />
+      <Cursor />
     </div>
   );
 }

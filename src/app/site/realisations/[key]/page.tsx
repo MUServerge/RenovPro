@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import GLPhoto from "@/components/site/GLPhoto";
 import Reveal from "@/components/site/Reveal";
 import { PROJECTS } from "@/components/site/data";
 import { Cta, PageHero, Rail, pad } from "@/components/site/ui";
@@ -41,9 +42,7 @@ export default async function ProjectPage({ params }: Props) {
           {[2, 3].map((k) => (
             <Reveal key={k} delay={(k - 2) * 120}>
               <figure>
-                <div data-zoom={`/site/${p.key}-${k}.jpg`} data-zoom-label={p.caps[k - 1]} className="rp-zoom aspect-[4/5]">
-                  <img src={`/site/${p.key}-${k}.jpg`} alt={p.caps[k - 1]} loading="lazy" className="h-full w-full object-cover" />
-                </div>
+                <GLPhoto src={`/site/${p.key}-${k}.jpg`} alt={p.caps[k - 1]} data-zoom={`/site/${p.key}-${k}.jpg`} data-zoom-label={p.caps[k - 1]} className="aspect-[4/5]" />
                 <figcaption className="mt-3 border-l-4 border-rp-clay pl-3 text-sm font-bold">{p.caps[k - 1]}</figcaption>
               </figure>
             </Reveal>
