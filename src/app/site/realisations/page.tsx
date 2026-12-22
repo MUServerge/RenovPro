@@ -9,7 +9,7 @@ export const metadata = { title: "Réalisations" };
 export default function ProjectsPage() {
   return (
     <>
-      <PageHero ghost="Portfolio" title="Nos réalisations" />
+      <PageHero ghost="Portfolio" title="Nos réalisations" img="gar-1" />
 
       <section className={`${pad} bg-white`}>
         <Rail label="Portfolio" />

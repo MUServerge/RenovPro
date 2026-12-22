@@ -58,7 +58,7 @@ export default function Story() {
   };
 
   return (
-    <section ref={wrap} id="top" className="rp-dark relative" style={{ height: `${SEGMENTS * 95}vh` }}>
+    <section ref={wrap} id="top" className="rp-dark relative" style={{ height: `${SEGMENTS * 78}vh` }}>
       <div ref={stage} className="rp-dark sticky top-0 h-[100dvh] overflow-hidden">
         {gl ? (
           <div className={`absolute inset-0 ${free ? "" : "pointer-events-none"}`}>

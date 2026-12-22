@@ -24,10 +24,33 @@ export const Rail = ({ label }: { label: string }) => (
 );
 
 // Dark header of an inner page.
-export function PageHero({ ghost, title, trail, children }: { ghost: string; title: string; trail?: [string, string]; children?: React.ReactNode }) {
+export function PageHero({
+  ghost,
+  title,
+  trail,
+  img,
+  video,
+  children,
+}: {
+  ghost: string;
+  title: string;
+  trail?: [string, string];
+  img?: string; // background photo, file name in /public/site without extension
+  video?: string; // background clip, file name in /public/site/video without extension
+  children?: React.ReactNode;
+}) {
   return (
-    <section className="rp-dark relative overflow-hidden px-5 pb-14 pt-[140px] lg:px-[6vw] lg:pb-20 lg:pt-[190px]">
-      <span className="rp-ghost !top-[110px] lg:!left-[5vw] lg:!top-[120px]">{ghost}</span>
+    <section className={`rp-dark relative overflow-hidden px-5 pb-14 lg:px-[6vw] lg:pb-20 ${img || video ? "pt-[34vh] lg:pt-[44vh]" : "pt-[140px] lg:pt-[190px]"}`}>
+      {video ? (
+        <video autoPlay muted loop playsInline poster={`/site/video/${video}.jpg`} aria-hidden className="rp-hero-bg">
+          <source src={`/site/video/${video}.mp4`} type="video/mp4" />
+        </video>
+      ) : img ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={`/site/${img}.jpg`} alt="" className="rp-hero-bg" />
+      ) : null}
+      {(img || video) && <div className="rp-hero-veil absolute inset-0" />}
+      {!(img || video) && <span className="rp-ghost !top-[110px] lg:!left-[5vw] lg:!top-[120px]">{ghost}</span>}
       <nav aria-label="Fil d'Ariane" className="rp-rise relative flex flex-wrap items-center gap-2 text-xs font-semibold text-white/50">
         <Link href="/site" className="hover:text-white">
           Accueil

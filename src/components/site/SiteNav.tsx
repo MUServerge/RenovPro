@@ -9,19 +9,28 @@ import { PAGES } from "./nav";
 export default function SiteNav() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const path = usePathname() ?? "";
 
   useEffect(() => setOpen(false), [path]);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setSolid(y > 40);
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 300);
+        last = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 text-white transition-colors duration-300 ${solid || open ? "bg-rp-night/95 backdrop-blur" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 text-white transition-[transform,background-color] duration-300 ${solid || open ? "bg-rp-night/95 backdrop-blur" : ""} ${hidden && !open ? "-translate-y-full" : ""}`}>
       <div className="flex h-[72px] items-center justify-between px-5 lg:px-[6vw]">
         <Link href="/site" aria-label="Renov PRO — accueil">
           {/* eslint-disable-next-line @next/next/no-img-element */}

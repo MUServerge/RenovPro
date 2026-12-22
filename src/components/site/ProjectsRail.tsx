@@ -34,7 +34,7 @@ export default function ProjectsRail() {
   }, []);
 
   return (
-    <div ref={wrap} className="lg:h-[520vh]">
+    <div ref={wrap} className="lg:h-[380vh]">
       <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:overflow-hidden">
         <div className="relative mb-8 px-5 lg:mb-[4vh] lg:px-[6vw]">
           <span className="rp-ghost !left-[5vw] !top-[-2vh]">Portfolio</span>

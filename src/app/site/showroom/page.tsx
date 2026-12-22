@@ -8,7 +8,7 @@ export const metadata = { title: "Showroom" };
 export default function ShowroomPage() {
   return (
     <>
-      <PageHero ghost="Showroom" title="Découvrez le showroom Renov PRO">
+      <PageHero ghost="Showroom" title="Découvrez le showroom Renov PRO" img="show-2">
         Un espace pensé pour imaginer, comparer et concevoir des intérieurs haut de gamme sur mesure.
       </PageHero>
 

@@ -10,7 +10,7 @@ export const metadata = { title: "À propos" };
 export default function AboutPage() {
   return (
     <>
-      <PageHero ghost="À propos" title="À propos de nous">
+      <PageHero ghost="À propos" title="À propos de nous" img="p5-1">
         Renov PRO toujours à vos côtés.
       </PageHero>
 

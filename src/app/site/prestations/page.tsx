@@ -9,7 +9,7 @@ export const metadata = { title: "Prestations" };
 export default function ServicesPage() {
   return (
     <>
-      <PageHero ghost="Prestations" title="Nos prestations">
+      <PageHero ghost="Prestations" title="Nos prestations" video="v-pistolet">
         Veuillez faire connaissance avec les travaux d&apos;intérieur que nous réalisons.
       </PageHero>
 

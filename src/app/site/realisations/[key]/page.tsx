@@ -26,21 +26,14 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <PageHero ghost={p.place} title={`Projet ${p.place}`} trail={["/site/realisations", "Réalisations"]}>
+      <PageHero ghost={p.place} title={`Projet ${p.place}`} trail={["/site/realisations", "Réalisations"]} img={`${p.key}-1`}>
         {p.text}
       </PageHero>
 
       <section className={`${pad} bg-white`}>
         <Rail label={`Projet ${String(i + 1).padStart(2, "0")}`} />
-        <Reveal>
-          <figure>
-            <div className="rp-zoom">
-              <img src={`/site/${p.key}-1.jpg`} alt={p.caps[0]} className="max-h-[82vh] w-full object-cover" />
-            </div>
-            <figcaption className="mt-3 border-l-4 border-rp-clay pl-3 text-sm font-bold">{p.caps[0]}</figcaption>
-          </figure>
-        </Reveal>
-        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:mt-12 lg:gap-[3vw]">
+        <p className="mb-8 border-l-4 border-rp-clay pl-3 text-sm font-bold lg:mb-12">{p.caps[0]}</p>
+        <div className="grid gap-8 sm:grid-cols-2 lg:gap-[3vw]">
           {[2, 3].map((k) => (
             <Reveal key={k} delay={(k - 2) * 120}>
               <figure>
