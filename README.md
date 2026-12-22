@@ -28,6 +28,16 @@ HTML/localStorage prototype into a production Next.js app.
 > Roadmap (from `MaysterPROplan.md`): progress photos (Supabase Storage),
 > offline-first PWA sync, PDF annual reports, email reminders, richer analytics.
 
+## Public site (`/site`)
+
+A French marketing site for Renov PRO lives at `/site` (no login, no database):
+self-drawing blueprint hero, interactive floor plan (existant / travaux / projet),
+wall cross-section, budget estimator, projects, team, showroom and contact.
+
+- Content (contacts, services, projects, team, plan geometry): `src/components/site/data.ts`
+- Estimator price grid (placeholder market ranges — set the company's own rates):
+  `src/components/site/Estimator.tsx`
+
 ## Local setup
 
 1. **Install**

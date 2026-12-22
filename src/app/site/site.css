@@ -1,0 +1,141 @@
+/* Public marketing site — scoped under .rp */
+.rp {
+  background: #f4efe6;
+  color: #14171c;
+  scroll-behavior: smooth;
+}
+html:has(.rp) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+html:has(.rp) body {
+  background: #f4efe6;
+}
+
+/* Blueprint paper */
+.rp-grid {
+  background-color: #0f2238;
+  background-image:
+    linear-gradient(rgba(156, 195, 230, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 195, 230, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(156, 195, 230, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 195, 230, 0.045) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+.rp-grid-light {
+  background-image:
+    linear-gradient(rgba(20, 23, 28, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 23, 28, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Self-drawing strokes (elements carry pathLength="1") */
+.rp-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: rp-draw 1.4s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+@keyframes rp-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.rp-fade {
+  opacity: 0;
+  animation: rp-fade 0.9s ease forwards;
+}
+@keyframes rp-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scroll reveal */
+.rp-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rp-reveal.rp-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Range input */
+.rp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(20, 23, 28, 0.25);
+  outline-offset: 8px;
+}
+.rp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #b8935a;
+  border: 3px solid #f4efe6;
+  box-shadow: 0 0 0 1px #b8935a;
+  cursor: grab;
+}
+.rp-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #b8935a;
+  border: 3px solid #f4efe6;
+  box-shadow: 0 0 0 1px #b8935a;
+  cursor: grab;
+}
+
+/* Material swatches for the project boards */
+.rp-mat-marble {
+  background:
+    linear-gradient(115deg, transparent 46%, rgba(120, 120, 130, 0.35) 47%, transparent 49%),
+    linear-gradient(70deg, transparent 62%, rgba(120, 120, 130, 0.25) 63%, transparent 65%),
+    #f1eeea;
+}
+.rp-mat-herringbone {
+  background:
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 9px),
+    #b98a5b;
+}
+.rp-mat-zellige {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(135deg, #2f6f66, #3f8a7c);
+  background-size: 12px 12px, 12px 12px, auto;
+}
+.rp-mat-wood {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 14px),
+    linear-gradient(180deg, #a87648, #8f6238);
+}
+.rp-mat-travertine {
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 95, 60, 0.14) 0 1px, transparent 1px 6px),
+    #dccfb8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-draw,
+  .rp-fade {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .rp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html:has(.rp) {
+    scroll-behavior: auto;
+  }
+}

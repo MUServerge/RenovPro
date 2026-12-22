@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { Dict } from "@/lib/i18n/dictionaries";
 
 type BeforeInstallPromptEvent = Event & {
@@ -21,6 +22,7 @@ export default function PwaSetup({ t }: { t: Dict }) {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [show, setShow] = useState(false);
   const [ios, setIos] = useState(false);
+  const pathname = usePathname();
 
   // Register the service worker.
   useEffect(() => {
@@ -57,7 +59,8 @@ export default function PwaSetup({ t }: { t: Dict }) {
     };
   }, []);
 
-  if (!show) return null;
+  // The public marketing site never shows the app install prompt.
+  if (!show || pathname?.startsWith("/site")) return null;
 
   async function install() {
     if (!deferred) return;
