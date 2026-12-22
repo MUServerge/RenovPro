@@ -28,6 +28,22 @@ HTML/localStorage prototype into a production Next.js app.
 > Roadmap (from `MaysterPROplan.md`): progress photos (Supabase Storage),
 > offline-first PWA sync, PDF annual reports, email reminders, richer analytics.
 
+## Public site (`/site`)
+
+A French marketing site for Renov PRO lives at `/site` (no login, no database).
+It is scroll-driven: a 3D apartment (three.js) is renovated as the visitor
+scrolls — demolition, new wall, floors, paint, furniture — then becomes a
+playground (orbit, floor and wall colour). Below it: trades with photos, a
+horizontal projects rail, on-site photos, budget estimator, team, showroom, contact.
+
+- Content (contacts, services, projects, team, story chapters, plan geometry):
+  `src/components/site/data.ts`
+- 3D scene and its scroll timeline: `src/components/site/Apartment3D.tsx`
+- 3D model: `public/site/models/apartment.glb` — "apartment floor plan" by SrMonteiro (Sketchfab), CC BY 4.0; the credit in the site footer must stay
+- Photos: `public/site/` (taken from renovprofrance.fr)
+- Estimator price grid (placeholder market ranges — set the company's own rates):
+  `src/components/site/Estimator.tsx`
+
 ## Local setup
 
 1. **Install**

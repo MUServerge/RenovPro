@@ -6,6 +6,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Public marketing site (/site)
+        rp: {
+          brown: "#451C06",
+          night: "#131313",
+          ink: "#1d1b19",
+          bone: "#ffffff",
+          cream: "#f5f4f1",
+          clay: "#FDCE3A",
+          blush: "#F69237",
+          mute: "#77726c",
+        },
         brand: {
           dark: "#1F4E78",
           med: "#2E75B6",
@@ -20,6 +31,8 @@ const config: Config = {
         },
       },
       fontFamily: {
+        display: ["var(--font-body)", "Arial", "sans-serif"],
+        body: ["var(--font-body)", "-apple-system", "Segoe UI", "sans-serif"],
         sans: [
           "-apple-system",
           "BlinkMacSystemFont",

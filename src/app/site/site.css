@@ -1,0 +1,182 @@
+/* Public marketing site — scoped under .rp */
+.rp {
+  background: #fff;
+  color: #1d1b19;
+  overflow-x: clip;
+}
+html:has(.rp) {
+  scroll-padding-top: 76px;
+}
+html:has(.rp) body {
+  background: #131313;
+}
+.rp ::selection {
+  background: #fdce3a;
+  color: #131313;
+}
+
+/* dark brown ground used by the hero, projects and footer */
+.rp-dark {
+  background: radial-gradient(120% 90% at 85% 10%, #451c06 0%, #2a1408 38%, #131313 78%);
+  color: #fff;
+}
+.rp-veil-b {
+  background: linear-gradient(to top, #131313 30%, rgba(19, 19, 19, 0.6) 48%, transparent 62%);
+}
+.rp-veil-l {
+  background: linear-gradient(to right, rgba(19, 19, 19, 0.8) 16%, transparent 50%);
+}
+
+/* yellow → orange, the one accent */
+.rp-btn {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.95rem 2rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #131313;
+  background: linear-gradient(90deg, #fdce3a, #f69237);
+  box-shadow: 0 10px 24px -10px rgba(246, 146, 55, 0.8);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.rp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(246, 146, 55, 0.95);
+}
+.rp-btn-line {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.9rem 1.9rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 2px solid #fdce3a;
+  transition: background 0.2s, color 0.2s;
+}
+.rp-btn-line:hover {
+  background: #fdce3a;
+  color: #131313;
+}
+
+/* huge faded word behind a section title */
+.rp-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  font-size: clamp(3.5rem, 11vw, 11rem);
+  color: rgba(29, 27, 25, 0.045);
+}
+.rp-dark .rp-ghost {
+  color: rgba(255, 255, 255, 0.045);
+}
+/* vertical section label on a hairline, left margin */
+.rp-rail {
+  position: absolute;
+  inset-block: 0;
+  left: 2.4vw;
+  width: 1px;
+  background: rgba(29, 27, 25, 0.1);
+}
+.rp-dark .rp-rail {
+  background: rgba(255, 255, 255, 0.1);
+}
+.rp-rail span {
+  position: absolute;
+  top: 7rem;
+  left: -0.45rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #77726c;
+  background: inherit;
+}
+
+.rp-rise {
+  animation: rp-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+/* Scroll reveal */
+.rp-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rp-reveal.rp-in {
+  opacity: 1;
+  transform: none;
+}
+.rp-zoom {
+  overflow: hidden;
+}
+.rp-zoom img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rp-zoom:hover img {
+  transform: scale(1.06);
+}
+
+.rp-noscroll {
+  scrollbar-width: none;
+}
+.rp-noscroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Range input */
+.rp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: #e4e1db;
+  outline-offset: 8px;
+}
+.rp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #fdce3a, #f69237);
+  border: 4px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+}
+.rp-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fdce3a;
+  border: 4px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-rise {
+    animation: none;
+  }
+  .rp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
