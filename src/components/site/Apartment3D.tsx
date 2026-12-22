@@ -60,7 +60,7 @@ const FRAG = /* glsl */ `
   uniform bool uUseMap;
   uniform bool uCap;
   uniform vec3 uColor, uAccent;
-  uniform float uClipY, uClay, uWipe, uGlow, uFade;
+  uniform float uClipY, uClay, uWipe, uGlow, uFade, uFlat;
   varying vec2 vUv;
   varying vec3 vW;
   void main() {
@@ -70,6 +70,8 @@ const FRAG = /* glsl */ `
     // white-model look that keeps the baked shadows
     float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
     vec3 clay = vec3(pow(lum, 0.5)) * vec3(1.0, 0.985, 0.955) * 0.9 + 0.06;
+    // cut down to the plan: clean drawing, no baked shadows
+    if (!(uCap && !gl_FrontFacing)) clay = mix(clay, vec3(0.93, 0.92, 0.9), uFlat);
     float m = uClay * smoothstep(uWipe - 0.3, uWipe + 0.3, vW.z);
     col = mix(col, clay, m);
     // bright line where the finishes arrive, and along the cut
@@ -120,7 +122,7 @@ export default function Apartment3D({
 
     const rgb = getComputedStyle(el).getPropertyValue("--rp-a").trim().split(/\s+/).map(Number);
     const accent = { value: rgb.length === 3 ? new THREE.Color(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255) : new THREE.Color(1, 1, 1) };
-    const shared = { uClipY: { value: FULL }, uClay: { value: 0 }, uWipe: { value: 99 }, uGlow: { value: 0 } };
+    const shared = { uClipY: { value: FULL }, uClay: { value: 0 }, uWipe: { value: 99 }, uGlow: { value: 0 }, uFlat: { value: 0 } };
     const extras: { mesh: THREE.Mesh; y: number; fade?: { value: number }; at: number }[] = [];
     const disposables: { dispose(): void }[] = [];
     let loaded = false;
@@ -161,7 +163,7 @@ export default function Apartment3D({
               uColor: { value: src.color.clone() },
               uFade: fade,
               uAccent: accent,
-              ...(extra ? { uClipY: { value: 99 }, uClay: { value: 0 }, uWipe: { value: 99 }, uGlow: { value: 0 } } : shared),
+              ...(extra ? { uClipY: { value: 99 }, uClay: { value: 0 }, uWipe: { value: 99 }, uGlow: { value: 0 }, uFlat: { value: 0 } } : shared),
             },
           });
           disposables.push(mat);
@@ -221,6 +223,7 @@ export default function Apartment3D({
       shared.uClay.value = ease(ramp(s, 1.0, 1.4));
       shared.uClipY.value =
         s < 2 ? mix(FULL, PLAN, ease(ramp(s, 1.05, 1.55))) : mix(PLAN, FULL, ease(ramp(s, 2.1, 2.9)));
+      shared.uFlat.value = 1 - ease(ramp(shared.uClipY.value, PLAN, 1.3));
       shared.uGlow.value = shared.uClipY.value < FULL - 0.05 ? 1 : 0;
       shared.uWipe.value = s < 3.1 ? -99 : s > 3.92 ? 99 : mix(-6.4, 6.4, ramp(s, 3.1, 3.9));
       for (const x of extras) {

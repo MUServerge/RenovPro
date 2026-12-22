@@ -1,4 +1,5 @@
 import Services from "@/components/site/Services";
+import VideoReel from "@/components/site/VideoReel";
 import { CONTACT } from "@/components/site/data";
 import { SiteShots } from "@/components/site/sections";
 import { Cta, Head, PageHero, Rail, pad } from "@/components/site/ui";
@@ -15,6 +16,12 @@ export default function ServicesPage() {
       <section className={`${pad} bg-rp-cream`}>
         <Rail label="Prestations intérieures" />
         <Services />
+      </section>
+
+      <section className={`${pad} rp-dark`}>
+        <Rail label="En vidéo" />
+        <Head ghost="Vidéo" title="Nos artisans à l'œuvre" />
+        <VideoReel />
       </section>
 
       <section className={`${pad} bg-white`}>

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import ProjectsRail from "@/components/site/ProjectsRail";
 import Reveal from "@/components/site/Reveal";
+import VideoReel from "@/components/site/VideoReel";
 import Story from "@/components/site/Story";
 import { SERVICES } from "@/components/site/data";
 import { AboutText, Review } from "@/components/site/sections";
@@ -62,6 +63,12 @@ export default function HomePage() {
         <Rail label="Avis clients" />
         <Head ghost="Avis" title="Avis clients" />
         <Review />
+      </section>
+
+      <section className={`${pad} rp-dark`}>
+        <Rail label="En vidéo" />
+        <Head ghost="Vidéo" title="Nos artisans à l'œuvre" />
+        <VideoReel />
       </section>
 
       <Cta />
