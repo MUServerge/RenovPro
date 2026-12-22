@@ -55,7 +55,7 @@ export default function Story() {
 
   return (
     <section ref={wrap} id="top" className="relative" style={{ height: `${SEGMENTS * 95}vh` }}>
-      <div className="rp-dark sticky top-0 h-[100svh] overflow-hidden">
+      <div className="rp-dark sticky top-0 h-[100dvh] overflow-hidden">
         {gl ? (
           <div className={`absolute inset-0 ${free ? "" : "pointer-events-none"}`}>
             <Apartment3D progress={progress} focus={focus} onReady={setGl} onLoad={setPct} />

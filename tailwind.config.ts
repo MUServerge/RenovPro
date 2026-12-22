@@ -5,6 +5,7 @@ const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      screens: { lg: "960px" },
       colors: {
         // Public marketing site (/site)
         rp: {

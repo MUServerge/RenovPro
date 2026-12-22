@@ -66,10 +66,6 @@ const FRAG = /* glsl */ `
   const vec3 YELLOW = vec3(0.98, 0.6, 0.04);
   void main() {
     if (vW.y > uClipY) discard;
-    if (uFade < 1.0) {
-      float n = fract(sin(dot(floor(gl_FragCoord.xy), vec2(12.9898, 78.233))) * 43758.5453);
-      if (n > uFade) discard;
-    }
     vec3 col = uUseMap ? texture2D(map, vUv).rgb : uColor;
     if (uCap && !gl_FrontFacing) col = vec3(0.015);
     // white-model look that keeps the baked shadows
@@ -80,7 +76,7 @@ const FRAG = /* glsl */ `
     // bright line where the finishes arrive, and along the cut
     col += YELLOW * uClay * (1.0 - smoothstep(0.0, 0.16, abs(vW.z - uWipe))) * 1.4;
     col = mix(col, YELLOW, uGlow * (1.0 - smoothstep(0.0, 0.035, uClipY - vW.y)));
-    gl_FragColor = vec4(col, 1.0);
+    gl_FragColor = vec4(col, uFade);
     #include <colorspace_fragment>
   }`;
 
@@ -156,6 +152,7 @@ export default function Apartment3D({
             vertexShader: VERT,
             fragmentShader: FRAG,
             side: THREE.DoubleSide,
+            transparent: extra, // furniture fades in; depth is still written
             uniforms: {
               map: { value: src.map },
               uUseMap: { value: !!src.map },
@@ -186,8 +183,8 @@ export default function Apartment3D({
       const aspect = w / h;
       camera.aspect = aspect;
       camera.updateProjectionMatrix();
-      const wide = aspect > 1.25;
-      baseDist = wide ? 24 : 19.5 / aspect;
+      const wide = w >= 960; // same breakpoint as the text layout
+      baseDist = wide ? Math.max(24, 38 / aspect) : 19.5 / aspect;
       // on wide screens the text sits on the left: shift the model right
       camera.setViewOffset(w, h, wide ? -0.2 * w : 0, wide ? 0 : h * 0.16, w, h);
     };
