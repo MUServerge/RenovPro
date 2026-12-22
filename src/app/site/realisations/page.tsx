@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import Reveal from "@/components/site/Reveal";
+import Tilt from "@/components/site/Tilt";
 import { PROJECTS } from "@/components/site/data";
 import { Cta, PageHero, Rail, pad } from "@/components/site/ui";
 
@@ -18,9 +19,11 @@ export default function ProjectsPage() {
             <li key={p.key} className={n === 0 ? "sm:col-span-2" : ""}>
               <Reveal delay={(n % 2) * 100}>
                 <Link href={`/site/realisations/${p.key}`} className="group block">
-                  <div className={`rp-zoom ${n === 0 ? "aspect-[4/3] sm:aspect-[21/9]" : "aspect-[4/3]"}`}>
-                    <img src={`/site/${p.key}-1.jpg`} alt={p.caps[0]} loading={n ? "lazy" : undefined} className="h-full w-full object-cover" />
-                  </div>
+                  <Tilt max={n === 0 ? 4 : 7}>
+                    <div className={`rp-zoom ${n === 0 ? "aspect-[4/3] sm:aspect-[21/9]" : "aspect-[4/3]"}`}>
+                      <img src={`/site/${p.key}-1.jpg`} alt={p.caps[0]} loading={n ? "lazy" : undefined} className="h-full w-full object-cover" />
+                    </div>
+                  </Tilt>
                   <div className="mt-5 flex items-baseline gap-4">
                     <span className="text-sm font-bold tabular-nums text-rp-mute">{String(n + 1).padStart(2, "0")}</span>
                     <div>

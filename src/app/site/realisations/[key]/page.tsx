@@ -32,12 +32,16 @@ export default async function ProjectPage({ params }: Props) {
 
       <section className={`${pad} bg-white`}>
         <Rail label={`Projet ${String(i + 1).padStart(2, "0")}`} />
-        <p className="mb-8 border-l-4 border-rp-clay pl-3 text-sm font-bold lg:mb-12">{p.caps[0]}</p>
+        <p className="mb-8 border-l-4 border-rp-clay pl-3 text-sm font-bold lg:mb-12">
+          <button type="button" data-zoom={`/site/${p.key}-1.jpg`} data-zoom-label={p.caps[0]} className="underline decoration-rp-clay decoration-2 underline-offset-4">
+            {p.caps[0]}
+          </button>
+        </p>
         <div className="grid gap-8 sm:grid-cols-2 lg:gap-[3vw]">
           {[2, 3].map((k) => (
             <Reveal key={k} delay={(k - 2) * 120}>
               <figure>
-                <div className="rp-zoom aspect-[4/5]">
+                <div data-zoom={`/site/${p.key}-${k}.jpg`} data-zoom-label={p.caps[k - 1]} className="rp-zoom aspect-[4/5]">
                   <img src={`/site/${p.key}-${k}.jpg`} alt={p.caps[k - 1]} loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <figcaption className="mt-3 border-l-4 border-rp-clay pl-3 text-sm font-bold">{p.caps[k - 1]}</figcaption>

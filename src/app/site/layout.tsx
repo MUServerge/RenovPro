@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Open_Sans } from "next/font/google";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteNav from "@/components/site/SiteNav";
+import ZoomLayer from "@/components/site/ZoomLayer";
 import "./site.css";
 
 const body = Open_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -26,6 +27,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <SiteNav />
       <main>{children}</main>
       <SiteFooter />
+      <ZoomLayer />
     </div>
   );
 }

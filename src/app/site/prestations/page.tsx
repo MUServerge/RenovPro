@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import Reveal from "@/components/site/Reveal";
+import Tilt from "@/components/site/Tilt";
 import ServiceIndex from "@/components/site/ServiceIndex";
 import VideoReel from "@/components/site/VideoReel";
 import { CONTACT, SERVICES } from "@/components/site/data";
@@ -44,24 +45,37 @@ export default function ServicesPage() {
                   </Link>
                 </Reveal>
 
-                <Reveal delay={120} className={`relative ${s.clip ? "pb-10 pr-[18%]" : ""}`}>
-                  <div className={`rp-zoom ${s.img === "svc-pu" ? "max-w-[358px]" : "aspect-[4/5]"}`}>
-                    <img src={`/site/${s.img}.jpg`} alt={s.name} loading={n ? "lazy" : undefined} className="h-full w-full object-cover" />
-                  </div>
-                  {s.clip && (
-                    <video
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="none"
-                      poster={`/site/video/${s.clip}.jpg`}
-                      aria-label={`${s.name} — vidéo du chantier`}
-                      className="absolute bottom-0 right-0 aspect-[9/16] w-[38%] border-[6px] border-rp-cream object-cover shadow-xl"
+                <Reveal delay={120}>
+                  <Tilt className={s.clip ? "pb-10 pr-[18%]" : ""} max={7}>
+                    <div
+                      data-zoom={`/site/${s.img}.jpg`}
+                      data-zoom-label={s.name}
+                      className={`rp-zoom ${s.img === "svc-pu" ? "max-w-[358px]" : "aspect-[4/5]"}`}
                     >
-                      <source src={`/site/video/${s.clip}.mp4`} type="video/mp4" />
-                    </video>
-                  )}
+                      <img src={`/site/${s.img}.jpg`} alt={s.name} loading={n ? "lazy" : undefined} className="h-full w-full object-cover" />
+                    </div>
+                    {s.clip && (
+                      <div
+                        data-zoom={`/site/video/${s.clip}.mp4`}
+                        data-zoom-video
+                        data-zoom-label={s.name}
+                        className="rp-pop absolute -bottom-10 -right-[22%] w-[46%] border-[6px] border-rp-cream shadow-2xl"
+                      >
+                        <video
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          preload="none"
+                          poster={`/site/video/${s.clip}.jpg`}
+                          aria-label={`${s.name} — vidéo du chantier`}
+                          className="aspect-[9/16] w-full object-cover"
+                        >
+                          <source src={`/site/video/${s.clip}.mp4`} type="video/mp4" />
+                        </video>
+                      </div>
+                    )}
+                  </Tilt>
                 </Reveal>
               </article>
             ))}

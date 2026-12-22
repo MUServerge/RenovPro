@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Parallax from "@/components/site/Parallax";
 import Reveal from "@/components/site/Reveal";
+import Tilt from "@/components/site/Tilt";
 import { TEAM } from "@/components/site/data";
 import { AboutText, Review } from "@/components/site/sections";
 import { Cta, Head, PageHero, Rail, pad } from "@/components/site/ui";
@@ -57,9 +58,16 @@ export default function AboutPage() {
           {TEAM.map((m, n) => (
             <li key={n}>
               <Reveal delay={(n % 4) * 80}>
-                <div className="rp-zoom aspect-[4/5] bg-white">
-                  <img src={`/site/team-${n + 1}.jpg`} alt={`${m.name}, ${m.role}`} loading="lazy" className="h-full w-full object-cover grayscale" />
-                </div>
+                <Tilt>
+                  <div className="rp-zoom aspect-[4/5] bg-white">
+                    <img
+                      src={`/site/team-${n + 1}.jpg`}
+                      alt={`${m.name}, ${m.role}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover grayscale transition-[filter] duration-500 hover:grayscale-0"
+                    />
+                  </div>
+                </Tilt>
                 <p className="mt-4 border-l-4 border-rp-clay pl-3 text-xl font-extrabold">{m.name}</p>
                 <p className="pl-4 text-sm text-rp-mute">{m.role}</p>
               </Reveal>

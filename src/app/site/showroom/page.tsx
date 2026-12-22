@@ -49,8 +49,10 @@ export default function ShowroomPage() {
         </div>
         <div className="mt-10 grid gap-3 sm:grid-cols-3 lg:mt-14 lg:gap-4">
           {["show-2", "show-3", "show-4"].map((img, n) => (
-            <Reveal key={img} delay={n * 100} className="rp-zoom aspect-[4/3]">
-              <img src={`/site/${img}.jpg`} alt="Intérieur du showroom Renov PRO" loading="lazy" className="h-full w-full object-cover" />
+            <Reveal key={img} delay={n * 100}>
+              <div data-zoom={`/site/${img}.jpg`} data-zoom-label="Showroom Renov PRO" className="rp-zoom aspect-[4/3]">
+                <img src={`/site/${img}.jpg`} alt="Intérieur du showroom Renov PRO" loading="lazy" className="h-full w-full object-cover" />
+              </div>
             </Reveal>
           ))}
         </div>
