@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Open_Sans } from "next/font/google";
+import SiteFooter from "@/components/site/SiteFooter";
+import SiteNav from "@/components/site/SiteNav";
 import "./site.css";
 
 const body = Open_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Renov PRO — Construction et rénovation haut de gamme",
+  title: { default: "Renov PRO — Construction et rénovation haut de gamme", template: "%s — Renov PRO" },
   description:
     "Renov PRO est une entreprise tous corps d'état spécialisée dans les travaux de construction et rénovation luxe et haut de gamme, à Paris et dans toute la France.",
   manifest: null,
@@ -21,7 +23,9 @@ export const viewport: Viewport = {
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div lang="fr" className={`rp ${body.variable} font-body`}>
-      {children}
+      <SiteNav />
+      <main>{children}</main>
+      <SiteFooter />
     </div>
   );
 }

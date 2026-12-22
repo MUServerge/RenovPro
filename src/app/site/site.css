@@ -185,3 +185,18 @@ html:has(.rp) body {
     transition: none;
   }
 }
+
+/* page change */
+.rp-page {
+  animation: rp-page 0.45s ease both;
+}
+@keyframes rp-page {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-page {
+    animation: none;
+  }
+}

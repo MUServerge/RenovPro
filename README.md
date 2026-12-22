@@ -38,6 +38,7 @@ horizontal projects rail, on-site photos, budget estimator, team, showroom, cont
 
 - Content (contacts, services, projects, team, story chapters, plan geometry):
   `src/components/site/data.ts`
+- Pages (App Router, client-side navigation): `/site`, `/site/a-propos`, `/site/prestations`, `/site/realisations` (+ `/[key]` per project), `/site/estimation`, `/site/showroom`, `/site/contact`; shared nav and footer live in `src/app/site/layout.tsx`
 - 3D scene and its scroll timeline: `src/components/site/Apartment3D.tsx`
 - 3D model: `public/site/models/apartment.glb` — "apartment floor plan" by SrMonteiro (Sketchfab), CC BY 4.0; the credit in the site footer must stay
 - Photos: `public/site/` (taken from renovprofrance.fr)

@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ROOMS } from "./Apartment3D";
 import { CHAPTERS } from "./data";
@@ -81,12 +82,12 @@ export default function Story() {
             Notre objectif est de délivrer un service cinq-étoiles
           </p>
           <div className="rp-rise pointer-events-auto relative mt-8 flex flex-wrap items-center gap-4" style={{ animationDelay: ".3s" }}>
-            <a href="#contact" className="rp-btn">
+            <Link href="/site/contact" className="rp-btn">
               Nous contacter
-            </a>
-            <a href="#realisations" className="rp-btn-line">
+            </Link>
+            <Link href="/site/realisations" className="rp-btn-line">
               Nos réalisations
-            </a>
+            </Link>
           </div>
           <p className="rp-rise relative mt-10 hidden text-xs font-semibold text-white/50 lg:block" style={{ animationDelay: ".45s" }}>
             ↓ Faites défiler : la rénovation d&apos;un appartement, étape par étape
@@ -125,9 +126,9 @@ export default function Story() {
                       </button>
                     ))}
                   </div>
-                  <a href="#estimation" className="rp-btn mt-6">
+                  <Link href="/site/estimation" className="rp-btn mt-6">
                     Estimer mon projet
-                  </a>
+                  </Link>
                 </div>
               )}
             </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { PROJECTS } from "./data";
 
@@ -14,7 +15,7 @@ export default function ProjectsRail() {
       const w = wrap.current;
       const t = track.current;
       if (!w || !t) return;
-      if (window.innerWidth < 1024) {
+      if (window.innerWidth < 960) {
         t.style.transform = "";
         return;
       }
@@ -64,6 +65,15 @@ export default function ProjectsRail() {
                     Projet <span className="text-rp-clay">{p.place}</span>
                   </h3>
                   <p className="mt-3 max-w-sm text-white/70">{p.text}</p>
+                  <Link
+                    href={`/site/realisations/${p.key}`}
+                    className="group mt-5 inline-flex items-center gap-3 text-sm font-bold underline decoration-rp-clay decoration-2 underline-offset-8"
+                  >
+                    Voir le projet
+                    <span aria-hidden className="transition-transform group-hover:translate-x-1.5">
+                      →
+                    </span>
+                  </Link>
                 </div>
               </div>
               <figure className="relative order-1 h-[52vh] overflow-hidden lg:order-2 lg:h-[64vh]">
