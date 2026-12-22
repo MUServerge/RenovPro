@@ -39,6 +39,7 @@ horizontal projects rail, on-site photos, budget estimator, team, showroom, cont
 - Content (contacts, services, projects, team, story chapters, plan geometry):
   `src/components/site/data.ts`
 - 3D scene and its scroll timeline: `src/components/site/Apartment3D.tsx`
+- 3D model: `public/site/models/apartment.glb` — "apartment floor plan" by SrMonteiro (Sketchfab), CC BY 4.0; the credit in the site footer must stay
 - Photos: `public/site/` (taken from renovprofrance.fr)
 - Estimator price grid (placeholder market ranges — set the company's own rates):
   `src/components/site/Estimator.tsx`

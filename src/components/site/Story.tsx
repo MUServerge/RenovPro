@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { FREE_AT } from "./Apartment3D";
-import { CHAPTERS, FLOORS, PAINTS, type FloorId } from "./data";
+import { ROOMS } from "./Apartment3D";
+import { CHAPTERS } from "./data";
 
 const Apartment3D = dynamic(() => import("./Apartment3D"), { ssr: false });
 
@@ -15,8 +15,8 @@ export default function Story() {
   const heroRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const [chapter, setChapter] = useState(0);
-  const [floor, setFloor] = useState<FloorId>("parquet");
-  const [paint, setPaint] = useState(0);
+  const [focus, setFocus] = useState(0);
+  const [pct, setPct] = useState(0);
   const [gl, setGl] = useState(true);
 
   useEffect(() => {
@@ -26,8 +26,7 @@ export default function Story() {
       const r = el.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)));
       const u = p * SEGMENTS;
-      // hero and "existant" share the untouched model; the works start after
-      progress.current = u < 1 ? u * 0.9 : u < 2 ? 0.9 + (u - 1) * 0.1 : u - 1;
+      progress.current = u;
       setChapter(Math.min(SEGMENTS - 1, Math.floor(u)));
       if (heroRef.current) {
         const k = Math.max(0, 1 - u * 1.6);
@@ -59,7 +58,7 @@ export default function Story() {
       <div className="rp-dark sticky top-0 h-[100svh] overflow-hidden">
         {gl ? (
           <div className={`absolute inset-0 ${free ? "" : "pointer-events-none"}`}>
-            <Apartment3D progress={progress} floor={floor} paint={paint} onReady={setGl} />
+            <Apartment3D progress={progress} focus={focus} onReady={setGl} onLoad={setPct} />
           </div>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
@@ -110,43 +109,23 @@ export default function Story() {
               )}
 
               {free && (
-                <div className="pointer-events-auto mt-5 space-y-4 lg:mt-7">
-                  <div>
-                    <p className="text-xs font-bold text-white/55">Sol</p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {FLOORS.map((f) => (
-                        <button
-                          key={f.id}
-                          type="button"
-                          aria-pressed={floor === f.id}
-                          onClick={() => setFloor(f.id)}
-                          className={`flex items-center gap-2 border-2 py-1.5 pl-1.5 pr-3.5 text-sm font-semibold transition ${
-                            floor === f.id ? "border-rp-clay bg-rp-clay text-rp-night" : "border-white/25 hover:border-white/70"
-                          }`}
-                        >
-                          <span className="h-6 w-6 border border-black/20" style={{ background: f.swatch }} />
-                          {f.label}
-                        </button>
-                      ))}
-                    </div>
+                <div className="pointer-events-auto mt-5 lg:mt-7">
+                  <div className="flex flex-wrap gap-2">
+                    {ROOMS.map(([label], i) => (
+                      <button
+                        key={label}
+                        type="button"
+                        aria-pressed={focus === i}
+                        onClick={() => setFocus(i)}
+                        className={`border-2 px-3.5 py-2 text-sm font-semibold transition ${
+                          focus === i ? "border-rp-clay bg-rp-clay text-rp-night" : "border-white/25 hover:border-white/70"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
                   </div>
-                  <div>
-                    <p className="text-xs font-bold text-white/55">Murs : {PAINTS[paint].label}</p>
-                    <div className="mt-2 flex gap-2.5">
-                      {PAINTS.map((c, i) => (
-                        <button
-                          key={c.hex}
-                          type="button"
-                          aria-label={c.label}
-                          aria-pressed={paint === i}
-                          onClick={() => setPaint(i)}
-                          className={`h-9 w-9 border-2 transition ${paint === i ? "border-rp-clay outline outline-2 outline-offset-2 outline-rp-clay" : "border-white/30 hover:border-white"}`}
-                          style={{ background: c.hex }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <a href="#estimation" className="rp-btn">
+                  <a href="#estimation" className="rp-btn mt-6">
                     Estimer mon projet
                   </a>
                 </div>
@@ -160,7 +139,7 @@ export default function Story() {
           {CHAPTERS.slice(1).map((c, i) => {
             const on = chapter === i + 1;
             return (
-              <li key={c.k}>
+              <li key={c.t}>
                 <button
                   type="button"
                   onClick={() => jump(i + 1)}
@@ -168,7 +147,7 @@ export default function Story() {
                     on ? "text-white" : "text-white/35 hover:text-white/80"
                   }`}
                 >
-                  <span className={on ? "" : "opacity-0 transition group-hover:opacity-100"}>{c.k}</span>
+                  <span className={on ? "" : "opacity-0 transition group-hover:opacity-100"}>{c.t}</span>
                   <span className={`block h-px transition-all ${on ? "h-0.5 w-10 bg-rp-clay" : "w-5 bg-current"}`} />
                 </button>
               </li>
@@ -178,6 +157,11 @@ export default function Story() {
         <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10">
           <div ref={barRef} className="h-full origin-left bg-gradient-to-r from-rp-clay to-rp-blush" style={{ transform: "scaleX(0)" }} />
         </div>
+        {gl && pct < 100 && (
+          <p className="pointer-events-none absolute right-5 top-24 text-xs font-semibold text-white/60 lg:right-[3vw]">
+            Chargement de la maquette 3D… {pct} %
+          </p>
+        )}
         {free && (
           <p className="pointer-events-none absolute right-5 top-20 text-[11px] font-semibold text-white/50 lg:bottom-8 lg:right-[3vw] lg:top-auto">
             ↻ Glissez pour faire tourner

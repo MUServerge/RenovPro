@@ -278,6 +278,13 @@ export default function SitePage() {
             Espace équipe
           </a>
         </footer>
+        <p className="mt-4 text-xs text-white/35">
+          Maquette 3D d&apos;illustration : «&nbsp;apartment floor plan&nbsp;» par{" "}
+          <a href="https://sketchfab.com/3d-models/apartment-floor-plan-2e85bf66e2dd4d48b683d6843e040a2b" target="_blank" rel="noopener noreferrer" className="underline">
+            SrMonteiro
+          </a>{" "}
+          (Sketchfab), licence CC BY 4.0.
+        </p>
       </section>
     </>
   );

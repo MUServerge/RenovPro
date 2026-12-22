@@ -76,66 +76,15 @@ export const TEAM = [
   { name: "Pavel", role: "Plaquiste · Peintre" },
 ];
 
-/* ---------- 3D apartment: the renovation told by scroll ---------- */
+/* ---------- 3D demonstration: chapters shown while scrolling ---------- */
 
-export type FloorId = "parquet" | "beton" | "damier";
-export const FLOORS: { id: FloorId; label: string; swatch: string }[] = [
-  { id: "parquet", label: "Parquet bâton rompu", swatch: "repeating-linear-gradient(45deg,#b98a5b 0 5px,#9c6f43 5px 10px)" },
-  { id: "beton", label: "Béton ciré", swatch: "linear-gradient(135deg,#c9c1b4,#a79f92)" },
-  { id: "damier", label: "Carrelage damier", swatch: "conic-gradient(#efe6d6 25%,#2b2a28 0 50%,#efe6d6 0 75%,#2b2a28 0) 0 0/12px 12px" },
-];
-export const PAINTS = [
-  { label: "Blanc cassé", hex: "#efe8dc" },
-  { label: "Rose", hex: "#e6b3ab" },
-  { label: "Sauge", hex: "#a8b39b" },
-  { label: "Terracotta", hex: "#c8805c" },
-];
-
-// Steps of the 3D demonstration (illustrative apartment).
 export const CHAPTERS = [
-  { k: "", t: "", d: "", tags: [] as string[] },
-  { k: "État existant", t: "État existant", d: "L'appartement avant travaux : cuisine fermée, anciens revêtements.", tags: [] },
-  { k: "Démolition", t: "Démolition", d: "La cloison entre la cuisine et le séjour est déposée.", tags: [] },
-  { k: "Plâtrerie", t: "Plâtrerie", d: "Une nouvelle cloison est montée dans la salle de bain.", tags: ["Plâtrerie", "Chauffage et plomberie", "Électricité"] },
-  { k: "Sols", t: "Revêtements de sol", d: "Pose du parquet dans les pièces de vie et du carrelage dans la salle de bain.", tags: ["Parquet", "Carrelage", "Béton ciré"] },
-  { k: "Peinture", t: "Peinture et enduit", d: "Enduit, puis mise en peinture des murs.", tags: ["Peinture et enduit"] },
-  { k: "Agencement", t: "Menuiserie intérieure", d: "Cuisine, placards et meubles sur mesure.", tags: ["Menuiserie intérieure"] },
-  { k: "À vous", t: "Essayez vous-même", d: "Faites tourner l'appartement, changez le sol et la couleur des murs.", tags: [] },
-];
-
-/* ---------- Floor plan (1 unit = 2 cm) ---------- */
-
-export type WallKind = "keep" | "demo" | "new";
-export type Wall = { x1: number; y1: number; x2: number; y2: number; kind: WallKind; outer?: boolean };
-
-const o = (x1: number, y1: number, x2: number, y2: number): Wall => ({ x1, y1, x2, y2, kind: "keep", outer: true });
-const i = (x1: number, y1: number, x2: number, y2: number, kind: WallKind = "keep"): Wall => ({ x1, y1, x2, y2, kind });
-
-export const WALLS: Wall[] = [
-  // outer shell, broken at windows and the entrance door
-  o(20, 20, 100, 20), o(260, 20, 400, 20), o(520, 20, 580, 20),
-  o(580, 20, 580, 400),
-  o(580, 400, 530, 400), o(450, 400, 350, 400), o(310, 400, 20, 400),
-  o(20, 400, 20, 360), o(20, 290, 20, 20),
-  // partitions
-  i(340, 20, 340, 250, "demo"),
-  i(20, 250, 290, 250), i(330, 250, 350, 250), i(390, 250, 580, 250),
-  i(260, 250, 260, 300), i(260, 340, 260, 400),
-  i(400, 250, 400, 300), i(400, 340, 400, 400),
-  i(500, 250, 500, 340, "new"),
-];
-
-export const WINDOWS = [
-  { x1: 100, y1: 20, x2: 260, y2: 20 },
-  { x1: 400, y1: 20, x2: 520, y2: 20 },
-  { x1: 450, y1: 400, x2: 530, y2: 400 },
-  { x1: 20, y1: 290, x2: 20, y2: 360 },
-];
-
-export const PLAN_ROOMS = [
-  { id: "sejour", x: 20, y: 20, w: 320, h: 230 },
-  { id: "cuisine", x: 340, y: 20, w: 240, h: 230 },
-  { id: "chambre", x: 20, y: 250, w: 240, h: 150 },
-  { id: "entree", x: 260, y: 250, w: 140, h: 150 },
-  { id: "sdb", x: 400, y: 250, w: 180, h: 150 },
+  { t: "", d: "", tags: [] as string[] },
+  { t: "Le plan", d: "Relevé et plan de l'appartement.", tags: [] },
+  { t: "Les volumes", d: "Murs, cloisons et aménagements montent en maquette blanche.", tags: ["Plâtrerie", "Isolation thermique par l'intérieur", "Mousse PU"] },
+  { t: "Revêtements et peinture", d: "Sols, murs et plafonds reçoivent leurs finitions.", tags: ["Parquet", "Carrelage", "Béton ciré", "Peinture et enduit"] },
+  { t: "Mobilier et décoration", d: "Canapé, lits, rideaux et luminaires.", tags: ["Menuiserie intérieure", "Électricité"] },
+  { t: "Séjour et cuisine", d: "", tags: ["Menuiserie intérieure", "Électricité", "Peinture et enduit"] },
+  { t: "Salle de bain", d: "", tags: ["Carrelage", "Chauffage et plomberie"] },
+  { t: "Explorez l'appartement", d: "Faites tourner la maquette ou choisissez une pièce.", tags: [] },
 ];
