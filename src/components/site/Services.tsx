@@ -20,12 +20,12 @@ export default function Services() {
                 onClick={() => setActive(i)}
                 className="group flex w-full items-baseline gap-4 py-4 text-left lg:py-5"
               >
-                <span className={`w-7 font-display text-sm tabular-nums transition ${on ? "text-rp-clay" : "text-rp-ink/40"}`}>
+                <span className={`w-7 text-sm font-bold tabular-nums transition ${on ? "text-rp-blush" : "text-rp-ink/35"}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`font-display text-[7.2vw] font-semibold leading-none tracking-[-0.02em] transition-all duration-300 sm:text-4xl lg:text-[3vw] ${
-                    on ? "translate-x-2 text-rp-ink" : "text-rp-ink/35 group-hover:text-rp-ink/70"
+                  className={`text-[6.4vw] font-extrabold leading-tight transition-all duration-300 sm:text-3xl lg:text-[2.3vw] ${
+                    on ? "translate-x-2 text-rp-ink underline decoration-rp-clay decoration-4 underline-offset-8" : "text-rp-ink/35 group-hover:text-rp-ink/70"
                   }`}
                 >
                   {s.name}
@@ -36,7 +36,7 @@ export default function Services() {
                 <div className="overflow-hidden">
                   <div className="flex gap-4 pb-5 pl-11">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/site/${s.img}.jpg`} alt={s.name} loading="lazy" className="h-40 w-32 shrink-0 rounded-xl object-cover" />
+                    <img src={`/site/${s.img}.jpg`} alt={s.name} loading="lazy" className="h-40 w-32 shrink-0 object-cover" />
                     <p className="text-sm text-rp-ink/70">{s.text}</p>
                   </div>
                 </div>
@@ -48,8 +48,8 @@ export default function Services() {
 
       {/* desktop: sticky photo that follows the hovered trade */}
       <div className="hidden lg:block">
-        <div className="sticky top-24">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-rp-ink/10">
+        <div className="sticky top-24 border-2 border-rp-clay p-3">
+          <div className="relative aspect-[4/5] overflow-hidden bg-rp-ink/10">
             {SERVICES.map((s, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -62,11 +62,11 @@ export default function Services() {
                 }`}
               />
             ))}
-            <span className="absolute left-5 top-5 rounded-full bg-rp-bone px-3 py-1 text-xs font-medium">
+            <span className="absolute left-0 top-0 bg-rp-clay px-3 py-1.5 text-xs font-bold">
               {String(active + 1).padStart(2, "0")} / {SERVICES.length}
             </span>
           </div>
-          <p key={active} className="rp-rise mt-5 max-w-md text-lg text-rp-ink/75">
+          <p key={active} className="rp-rise min-h-[5.5rem] px-2 pb-1 pt-4 text-rp-ink/75">
             {SERVICES[active].text}
           </p>
         </div>

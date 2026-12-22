@@ -18,55 +18,50 @@ export const CONTACT = {
   facebook: "https://www.facebook.com/renov.pro.5",
 };
 
+// Texts below are taken from renovprofrance.fr (spelling lightly corrected).
 export const SERVICES = [
-  { name: "Peinture et enduit", img: "svc-peinture", text: "Préparation des supports, enduits de lissage et finitions soignées, à la brosse comme au pistolet." },
-  { name: "Béton ciré", img: "svc-beton", text: "Sols, murs, plans de travail et même escaliers : une matière continue, sans joints." },
-  { name: "Isolation thermique par l'intérieur", img: "svc-iti", text: "Doublages isolants des murs et des combles, laine de roche sur ossature." },
-  { name: "Mousse PU", img: "svc-pu", text: "Isolation par projection de mousse polyuréthane, jusque dans les recoins de la charpente." },
-  { name: "Carrelage", img: "svc-carrelage", text: "Pose de carrelage, faïence, pierre et zellige, calepinage au millimètre." },
-  { name: "Parquet", img: "svc-parquet", text: "Pose collée, bâton rompu, rénovation et finition du parquet massif." },
-  { name: "Menuiserie intérieure", img: "svc-menuiserie", text: "Portes, placards, dressings et agencements fabriqués sur mesure." },
-  { name: "Plâtrerie", img: "svc-platrerie", text: "Cloisons, plafonds et doublages en plaques de plâtre, bandes parfaitement planes." },
-  { name: "Électricité", img: "svc-elec", text: "Installation complète, mise aux normes et éclairage, tracés au laser." },
-  { name: "Chauffage et plomberie", img: "svc-plomberie", text: "Chaudières, réseaux, salles de bain et cuisines." },
+  { name: "Peinture et enduit", img: "svc-peinture", text: "Spécialisée dans l'application des peintures et des enduits au pistolet, Renov PRO accompagne les particuliers comme les professionnels dans tous leurs projets." },
+  { name: "Béton ciré", img: "svc-beton", text: "Spatulable ou taloché, en épaisseur de 2 à 3 mm, le béton ciré se distingue par ses aspects de matière et de nuances, aussi bien sur sols, murs et escaliers." },
+  { name: "Isolation thermique par l'intérieur", img: "svc-iti", text: "" },
+  { name: "Mousse PU", img: "svc-pu", text: "" },
+  { name: "Carrelage", img: "svc-carrelage", text: "Le savoir-faire artisanal de nos carreleurs vous garantit une pose soignée, des joints fins et un rendu harmonieux." },
+  { name: "Parquet", img: "svc-parquet", text: "Naturel, noble et robuste, le parquet massif est le revêtement idéal pour conférer à son intérieur chaleur, charme et élégance." },
+  { name: "Menuiserie intérieure", img: "svc-menuiserie", text: "Grâce à notre atelier mobile de fabrication, nous pouvons vous fabriquer des meubles sur mesure afin de répondre parfaitement à vos besoins." },
+  { name: "Plâtrerie", img: "svc-platrerie", text: "" },
+  { name: "Électricité", img: "svc-elec", text: "Renov PRO réalise des travaux d'installations électriques neuves et des mises aux normes lors des travaux de rénovation." },
+  { name: "Chauffage et plomberie", img: "svc-plomberie", text: "" },
 ];
 
-// Photos and captions as published on renovprofrance.fr/renovation
 export const PROJECTS = [
   {
     key: "p14",
     place: "Paris 14e",
-    title: "Rénovation complète d'un appartement parisien",
-    text: "Des couleurs « Pink », des façades Plum, un plan de travail en marbre et un cache-radiateur ajouré sur mesure.",
-    caps: ["Cuisine pink", "Façades Plum et marbre", "Chambre parentale"],
+    text: "Rénovation complète d'un appartement parisien dans le 14e arrondissement, avec ces jolies couleurs Pink.",
+    caps: ["Cuisine pink", "Façades Plum, plan de travail en marbre", "Chambre parentale"],
   },
   {
     key: "asn",
     place: "Asnières-sur-Seine",
-    title: "Hôtel particulier haut de gamme",
-    text: "Beaucoup d'objets d'occasion ont été restaurés par nos soins, jusqu'à l'éclairage de la façade.",
-    caps: ["Illumination de la façade", "Chambre style Marquis", "Salle de bain industrielle"],
+    text: "Rénovation d'un hôtel particulier haut de gamme. Beaucoup d'objets d'occasion ont été restaurés par nos soins.",
+    caps: ["Illumination de la façade", "Chambre style Marquis", "Salle de bain style industriel"],
   },
   {
     key: "bou",
     place: "Boulogne-Billancourt",
-    title: "Un appartement pour une jeune famille",
-    text: "Rénovation complète d'un appartement, pensée pour un jeune couple et ses deux enfants.",
-    caps: ["Salle de bain", "Baignoire et faïence", "Étagère suspendue en bois"],
+    text: "Rénovation complète d'un appartement afin qu'il soit bien adapté pour un jeune couple avec deux petits anges.",
+    caps: ["Rénovation d'une salle de bain", "Salle de bain", "Étagère suspendue en bois"],
   },
   {
     key: "p5",
     place: "Paris 5e",
-    title: "Un peu de nature au cœur de Paris",
-    text: "Cuisine sur mesure en bois massif et salle de bain en travertin, pour garder le charme parisien.",
-    caps: ["Plan de travail en bois massif", "Îlot sur mesure", "Salle de bain en travertin"],
+    text: "Un appartement au cœur de Paris. La décision a été prise d'apporter un peu de nature à ce projet afin de garder du charme parisien.",
+    caps: ["Cuisine sur mesure en bois massif", "Cuisine sur mesure en bois massif", "Salle de bain en travertin"],
   },
   {
     key: "gar",
     place: "Garches",
-    title: "Un coup d'éclat",
-    text: "Murs repeints, sols clairs, et une salle de bain supprimée pour agrandir une chambre.",
-    caps: ["Parquet à bâton rompu", "Escalier en béton ciré", "Terrasse en zellige"],
+    text: "Notre mission principale : redonner un coup d'éclat. À la demande de notre cliente, une salle de bain a été supprimée afin d'agrandir une chambre.",
+    caps: ["Parquet à bâton rompu", "Escalier en béton ciré", "Terrasse en zellige (bejmat)"],
   },
 ];
 
@@ -91,20 +86,21 @@ export const FLOORS: { id: FloorId; label: string; swatch: string }[] = [
 ];
 export const PAINTS = [
   { label: "Blanc cassé", hex: "#efe8dc" },
-  { label: "Pink", hex: "#e6b3ab" },
+  { label: "Rose", hex: "#e6b3ab" },
   { label: "Sauge", hex: "#a8b39b" },
   { label: "Terracotta", hex: "#c8805c" },
 ];
 
+// Steps of the 3D demonstration (illustrative apartment).
 export const CHAPTERS = [
   { k: "", t: "", d: "", tags: [] as string[] },
-  { k: "L'existant", t: "On commence par regarder.", d: "Une cuisine fermée, des sols fatigués, une salle de bain d'un autre âge. Nous relevons chaque cote avant de toucher à quoi que ce soit.", tags: ["Visite", "Relevé", "Devis détaillé"] },
-  { k: "Démolition", t: "La cloison tombe.", d: "En jaune, ce qui disparaît. La cuisine s'ouvre sur le séjour et la lumière traverse enfin l'appartement.", tags: ["Dépose", "Évacuation", "Protection"] },
-  { k: "Construction", t: "Un mur neuf se lève.", d: "En rouge, ce qui se construit : la cloison d'une douche à l'italienne. Les réseaux passent avant de refermer.", tags: ["Plâtrerie", "Plomberie", "Électricité"] },
-  { k: "Sols", t: "Pièce après pièce, le sol arrive.", d: "Parquet à bâton rompu dans les pièces de vie, carrelage dans la salle de bain.", tags: ["Parquet", "Carrelage", "Béton ciré"] },
-  { k: "Peinture", t: "Les murs prennent leur couleur.", d: "Enduit, ponçage, puis deux couches. La finition est la seule chose que vous verrez — elle doit être parfaite.", tags: ["Enduit", "Peinture"] },
-  { k: "Agencement", t: "Et la vie s'installe.", d: "Cuisine, dressing et rangements fabriqués sur mesure. Les matériaux sont calculés et livrés au plus tôt.", tags: ["Menuiserie", "Livraison"] },
-  { k: "À vous", t: "Maintenant, c'est votre projet.", d: "Faites tourner l'appartement, changez le sol et la couleur des murs.", tags: [] },
+  { k: "État existant", t: "État existant", d: "L'appartement avant travaux : cuisine fermée, anciens revêtements.", tags: [] },
+  { k: "Démolition", t: "Démolition", d: "La cloison entre la cuisine et le séjour est déposée.", tags: [] },
+  { k: "Plâtrerie", t: "Plâtrerie", d: "Une nouvelle cloison est montée dans la salle de bain.", tags: ["Plâtrerie", "Chauffage et plomberie", "Électricité"] },
+  { k: "Sols", t: "Revêtements de sol", d: "Pose du parquet dans les pièces de vie et du carrelage dans la salle de bain.", tags: ["Parquet", "Carrelage", "Béton ciré"] },
+  { k: "Peinture", t: "Peinture et enduit", d: "Enduit, puis mise en peinture des murs.", tags: ["Peinture et enduit"] },
+  { k: "Agencement", t: "Menuiserie intérieure", d: "Cuisine, placards et meubles sur mesure.", tags: ["Menuiserie intérieure"] },
+  { k: "À vous", t: "Essayez vous-même", d: "Faites tourner l'appartement, changez le sol et la couleur des murs.", tags: [] },
 ];
 
 /* ---------- Floor plan (1 unit = 2 cm) ---------- */

@@ -35,11 +35,15 @@ export default function ProjectsRail() {
   return (
     <div ref={wrap} className="lg:h-[520vh]">
       <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:overflow-hidden">
-        <div className="mb-8 flex items-end justify-between gap-6 px-5 lg:mb-[4vh] lg:px-[6vw]">
-          <h2 className="font-display text-[11vw] font-semibold leading-[0.92] tracking-[-0.03em] sm:text-6xl lg:text-[5vw]">
-            Nos <em className="font-serif font-normal italic text-rp-clay">réalisations</em>
-          </h2>
-          <p className="hidden pb-2 text-xs uppercase tracking-[0.24em] text-rp-bone/50 lg:block">Continuez à défiler →</p>
+        <div className="relative mb-8 px-5 lg:mb-[4vh] lg:px-[6vw]">
+          <span className="rp-ghost !left-[5vw] !top-[-2vh]">Portfolio</span>
+          <div className="relative flex items-end justify-between gap-6">
+            <h2 className="flex items-center gap-4 text-3xl font-extrabold sm:text-4xl lg:text-[2.6vw]">
+              <span className="h-1 w-10 bg-rp-clay" />
+              Nos réalisations
+            </h2>
+            <p className="hidden pb-1 text-xs font-semibold text-white/50 lg:block">Continuez à défiler →</p>
+          </div>
         </div>
 
         <div
@@ -52,26 +56,27 @@ export default function ProjectsRail() {
               className="grid w-[86vw] shrink-0 snap-center gap-4 sm:w-[70vw] lg:w-[78vw] lg:grid-cols-[0.8fr_1fr_0.62fr] lg:gap-[2vw]"
             >
               <div className="order-2 flex flex-col justify-between lg:order-1">
-                <span className="rp-outline hidden font-display text-[11vw] font-semibold leading-none lg:block">
+                <span className="hidden text-[9vw] font-extrabold leading-none text-white/10 lg:block">
                   {String(n + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <p className="text-xs uppercase tracking-[0.24em] text-rp-clay">Projet {p.place}</p>
-                  <h3 className="mt-2 font-display text-3xl font-semibold leading-tight tracking-[-0.01em] lg:text-[2.3vw]">{p.title}</h3>
-                  <p className="mt-3 max-w-sm text-rp-bone/70">{p.text}</p>
+                  <h3 className="text-3xl font-extrabold leading-tight lg:text-[2.4vw]">
+                    Projet <span className="text-rp-clay">{p.place}</span>
+                  </h3>
+                  <p className="mt-3 max-w-sm text-white/70">{p.text}</p>
                 </div>
               </div>
-              <figure className="relative order-1 h-[52vh] overflow-hidden rounded-[1.6rem] lg:order-2 lg:h-[64vh]">
+              <figure className="relative order-1 h-[52vh] overflow-hidden lg:order-2 lg:h-[64vh]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/site/${p.key}-1.jpg`} alt={p.caps[0]} loading="lazy" className="h-full w-full object-cover" />
-                <figcaption className="absolute bottom-4 left-4 rounded-full bg-rp-night/70 px-3 py-1 text-xs backdrop-blur">{p.caps[0]}</figcaption>
+                <figcaption className="absolute bottom-0 left-0 bg-rp-night/80 px-3 py-1.5 text-xs font-semibold">{p.caps[0]}</figcaption>
               </figure>
               <div className="order-3 grid grid-cols-2 gap-4 lg:grid-cols-1 lg:gap-[2vw]">
                 {[2, 3].map((k) => (
-                  <figure key={k} className="relative h-[24vh] overflow-hidden rounded-[1.2rem] lg:h-auto">
+                  <figure key={k} className="relative h-[24vh] overflow-hidden lg:h-auto">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`/site/${p.key}-${k}.jpg`} alt={p.caps[k - 1]} loading="lazy" className="h-full w-full object-cover lg:absolute lg:inset-0" />
-                    <figcaption className="absolute bottom-3 left-3 rounded-full bg-rp-night/70 px-2.5 py-0.5 text-[11px] backdrop-blur">{p.caps[k - 1]}</figcaption>
+                    <figcaption className="absolute bottom-0 left-0 bg-rp-night/80 px-2.5 py-1 text-[11px] font-semibold">{p.caps[k - 1]}</figcaption>
                   </figure>
                 ))}
               </div>
@@ -79,7 +84,7 @@ export default function ProjectsRail() {
           ))}
         </div>
 
-        <div className="mx-[6vw] mt-[4vh] hidden h-px bg-rp-bone/15 lg:block">
+        <div className="mx-[6vw] mt-[4vh] hidden h-0.5 bg-white/15 lg:block">
           <div ref={bar} className="h-full origin-left bg-rp-clay" style={{ transform: "scaleX(0)" }} />
         </div>
       </div>

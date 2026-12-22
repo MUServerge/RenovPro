@@ -8,14 +8,14 @@ const config: Config = {
       colors: {
         // Public marketing site (/site)
         rp: {
-          night: "#100e0b",
-          coal: "#1b1814",
-          ink: "#171411",
-          bone: "#f5eee3",
-          cream: "#ece2d2",
-          clay: "#e4734b",
-          blush: "#e9b9ae",
-          mute: "#9c9284",
+          brown: "#451C06",
+          night: "#131313",
+          ink: "#1d1b19",
+          bone: "#ffffff",
+          cream: "#f5f4f1",
+          clay: "#FDCE3A",
+          blush: "#F69237",
+          mute: "#77726c",
         },
         brand: {
           dark: "#1F4E78",
@@ -31,8 +31,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-display)", "Arial Narrow", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
+        display: ["var(--font-body)", "Arial", "sans-serif"],
         body: ["var(--font-body)", "-apple-system", "Segoe UI", "sans-serif"],
         sans: [
           "-apple-system",

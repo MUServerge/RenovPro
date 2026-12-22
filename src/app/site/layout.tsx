@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans, Instrument_Serif } from "next/font/google";
+import { Open_Sans } from "next/font/google";
 import "./site.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
-const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const body = Open_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Renov PRO — Construction et rénovation haut de gamme",
@@ -15,14 +13,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#100e0b",
+  themeColor: "#131313",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div lang="fr" className={`rp ${display.variable} ${serif.variable} ${body.variable} font-body`}>
+    <div lang="fr" className={`rp ${body.variable} font-body`}>
       {children}
     </div>
   );

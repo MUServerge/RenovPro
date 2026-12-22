@@ -193,7 +193,7 @@ export default function Apartment3D({
     const floors = PLAN_ROOMS.map((r, i) => {
       const w = r.w * U;
       const d = r.h * U;
-      const mat = new THREE.MeshStandardMaterial({ roughness: 0.75, emissive: 0xffc38a, emissiveIntensity: 0 });
+      const mat = new THREE.MeshStandardMaterial({ roughness: 0.75, emissive: 0xfdce3a, emissiveIntensity: 0 });
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
       m.rotation.x = -Math.PI / 2;
       m.position.set(px(r.x + r.w / 2), 0.002, pz(r.y + r.h / 2));
@@ -251,12 +251,12 @@ export default function Apartment3D({
     const furn: { o: THREE.Object3D; at: number }[] = [];
     const std = (color: number, rough = 0.8) => new THREE.MeshStandardMaterial({ color, roughness: rough });
     const M = {
-      blush: std(0xe0a79d),
+      blush: std(0xd8d2c8),
       wood: std(0xb07a4a, 0.6),
       dark: std(0x2c3531, 0.6),
       white: std(0xf4efe8),
       marble: std(0xf2efea, 0.25),
-      clay: std(0xc9643f),
+      clay: std(0xf2b62e),
       rug: std(0xe9dfcf, 1),
       green: std(0x4f7a52, 0.9),
       pot: std(0x8a5a3c),
@@ -315,7 +315,7 @@ export default function Apartment3D({
     }
 
     /* palette */
-    const YELLOW = new THREE.Color(0xf2b705);
+    const YELLOW = new THREE.Color(0xfdce3a);
     const RED = new THREE.Color(0xd8402f);
     const target = new THREE.Color();
     const tmp = new THREE.Color();

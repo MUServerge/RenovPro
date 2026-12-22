@@ -3,7 +3,7 @@
 import { CONTACT } from "./data";
 
 const field =
-  "w-full border-0 border-b border-rp-bone/25 bg-transparent px-0 py-3 text-rp-bone placeholder:text-rp-bone/35 focus:border-rp-clay focus:outline-none focus:ring-0";
+  "w-full border-0 border-b border-white/25 bg-transparent px-0 py-3 text-white placeholder:text-white/35 focus:border-rp-clay focus:outline-none focus:ring-0";
 
 // Opens the visitor's mail client with the message pre-filled.
 export default function ContactForm() {
@@ -21,25 +21,25 @@ export default function ContactForm() {
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="text-xs uppercase tracking-[0.16em] text-rp-bone/55">Nom</span>
+          <span className="text-xs font-bold text-white/55">Nom</span>
           <input name="name" required autoComplete="name" className={field} />
         </label>
         <label className="block">
-          <span className="text-xs uppercase tracking-[0.16em] text-rp-bone/55">Téléphone</span>
+          <span className="text-xs font-bold text-white/55">Téléphone</span>
           <input name="phone" type="tel" required autoComplete="tel" className={field} />
         </label>
       </div>
       <label className="block">
-        <span className="text-xs uppercase tracking-[0.16em] text-rp-bone/55">Ville du chantier</span>
+        <span className="text-xs font-bold text-white/55">Ville du chantier</span>
         <input name="city" className={field} />
       </label>
       <label className="block">
-        <span className="text-xs uppercase tracking-[0.16em] text-rp-bone/55">Votre projet</span>
+        <span className="text-xs font-bold text-white/55">Votre projet</span>
         <textarea name="message" required rows={4} className={field} placeholder="Surface, pièces concernées, délais souhaités…" />
       </label>
       <button
         type="submit"
-        className="rounded-full bg-rp-clay px-8 py-4 font-medium text-rp-night transition hover:bg-rp-bone"
+        className="rp-btn"
       >
         Envoyer ma demande
       </button>
