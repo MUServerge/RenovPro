@@ -11,9 +11,11 @@ const CLIPS = [
   ["v-facade", "Sur le chantier"],
   ["v-platrerie", "Plâtrerie"],
   ["v-enduit", "Béton ciré"],
+  ["v-machine", "Peinture et enduit"],
+  ["v-texture", "Béton ciré"],
 ];
 
-// Clips play only while they are on screen.
+// A swipeable strip; clips play only while they are on screen.
 export default function VideoReel() {
   const host = useRef<HTMLUListElement>(null);
 
@@ -33,27 +35,29 @@ export default function VideoReel() {
     return () => io.disconnect();
   }, []);
 
+  const move = (dir: number) => host.current?.scrollBy({ left: dir * host.current.clientWidth * 0.6, behavior: "smooth" });
+  const arrow = "grid h-11 w-11 place-items-center border-2 border-white/25 text-lg transition hover:border-rp-clay hover:text-rp-clay";
+
   return (
-    <ul
-      ref={host}
-      className="rp-noscroll -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-7 lg:gap-3 lg:overflow-visible lg:px-0"
-    >
-      {CLIPS.map(([file, label]) => (
-        <li key={file} className="relative aspect-[9/16] w-[58vw] shrink-0 snap-center overflow-hidden bg-rp-night sm:w-[34vw] lg:w-auto">
-          <video
-            muted
-            loop
-            playsInline
-            preload="none"
-            poster={`/site/video/${file}.jpg`}
-            aria-label={label}
-            className="h-full w-full object-cover"
-          >
-            <source src={`/site/video/${file}.mp4`} type="video/mp4" />
-          </video>
-          <span className="absolute bottom-0 left-0 bg-white px-3 py-1.5 text-xs font-bold text-rp-ink">{label}</span>
-        </li>
-      ))}
-    </ul>
+    <div className="relative">
+      <div className="absolute -top-[4.6rem] right-0 hidden gap-2 lg:flex">
+        <button type="button" aria-label="Vidéos précédentes" onClick={() => move(-1)} className={arrow}>
+          ←
+        </button>
+        <button type="button" aria-label="Vidéos suivantes" onClick={() => move(1)} className={arrow}>
+          →
+        </button>
+      </div>
+      <ul ref={host} className="rp-noscroll -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 lg:-mx-[6vw] lg:scroll-px-[6vw] lg:px-[6vw]">
+        {CLIPS.map(([file, label]) => (
+          <li key={file} className="relative aspect-[9/16] w-[58vw] shrink-0 snap-center overflow-hidden bg-rp-night sm:w-[34vw] lg:w-[15.5vw] lg:snap-start">
+            <video muted loop playsInline preload="none" poster={`/site/video/${file}.jpg`} aria-label={label} className="h-full w-full object-cover">
+              <source src={`/site/video/${file}.mp4`} type="video/mp4" />
+            </video>
+            <span className="absolute bottom-0 left-0 bg-white px-3 py-1.5 text-xs font-bold text-rp-ink">{label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
