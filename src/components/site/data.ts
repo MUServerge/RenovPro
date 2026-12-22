@@ -19,75 +19,56 @@ export const CONTACT = {
 };
 
 export const SERVICES = [
-  { name: "Peinture et enduit", text: "Préparation des supports, enduits de lissage et finitions soignées." },
-  { name: "Béton ciré", text: "Sols, murs et plans de travail continus, sans joints." },
-  { name: "Isolation thermique par l'intérieur", text: "Doublages isolants des murs et des combles, laine de roche." },
-  { name: "Mousse PU", text: "Isolation par projection de mousse polyuréthane." },
-  { name: "Carrelage", text: "Pose de carrelage, faïence, pierre et zellige." },
-  { name: "Parquet", text: "Pose, rénovation et finition, du droit au bâton rompu." },
-  { name: "Menuiserie intérieure", text: "Portes, placards, dressings et agencements sur mesure." },
-  { name: "Plâtrerie", text: "Cloisons, plafonds et doublages en plaques de plâtre." },
-  { name: "Électricité", text: "Installation, mise aux normes et éclairage." },
-  { name: "Chauffage et plomberie", text: "Chaudières, réseaux, salles de bain et cuisines." },
+  { name: "Peinture et enduit", img: "svc-peinture", text: "Préparation des supports, enduits de lissage et finitions soignées, à la brosse comme au pistolet." },
+  { name: "Béton ciré", img: "svc-beton", text: "Sols, murs, plans de travail et même escaliers : une matière continue, sans joints." },
+  { name: "Isolation thermique par l'intérieur", img: "svc-iti", text: "Doublages isolants des murs et des combles, laine de roche sur ossature." },
+  { name: "Mousse PU", img: "svc-pu", text: "Isolation par projection de mousse polyuréthane, jusque dans les recoins de la charpente." },
+  { name: "Carrelage", img: "svc-carrelage", text: "Pose de carrelage, faïence, pierre et zellige, calepinage au millimètre." },
+  { name: "Parquet", img: "svc-parquet", text: "Pose collée, bâton rompu, rénovation et finition du parquet massif." },
+  { name: "Menuiserie intérieure", img: "svc-menuiserie", text: "Portes, placards, dressings et agencements fabriqués sur mesure." },
+  { name: "Plâtrerie", img: "svc-platrerie", text: "Cloisons, plafonds et doublages en plaques de plâtre, bandes parfaitement planes." },
+  { name: "Électricité", img: "svc-elec", text: "Installation complète, mise aux normes et éclairage, tracés au laser." },
+  { name: "Chauffage et plomberie", img: "svc-plomberie", text: "Chaudières, réseaux, salles de bain et cuisines." },
 ];
 
+// Photos and captions as published on renovprofrance.fr/renovation
 export const PROJECTS = [
   {
+    key: "p14",
     place: "Paris 14e",
-    title: "Rénovation complète",
-    text: "Une rénovation complète aux couleurs franches : teintes « Pink », façades Plum et plan de travail en marbre.",
-    mats: [
-      { label: "Pink", style: { background: "#e7b3b0" } },
-      { label: "Plum", style: { background: "#5b2a45" } },
-      { label: "Marbre", cls: "rp-mat-marble" },
-    ],
+    title: "Rénovation complète d'un appartement parisien",
+    text: "Des couleurs « Pink », des façades Plum, un plan de travail en marbre et un cache-radiateur ajouré sur mesure.",
+    caps: ["Cuisine pink", "Façades Plum et marbre", "Chambre parentale"],
   },
   {
+    key: "asn",
     place: "Asnières-sur-Seine",
-    title: "Hôtel particulier",
-    text: "Rénovation d'un hôtel particulier haut de gamme, ponctuée d'objets d'occasion restaurés.",
-    mats: [
-      { label: "Enduit", style: { background: "#e9e2d4" } },
-      { label: "Bois ancien", cls: "rp-mat-wood" },
-      { label: "Laiton", style: { background: "linear-gradient(135deg,#c9a56a,#9c7a42)" } },
-    ],
+    title: "Hôtel particulier haut de gamme",
+    text: "Beaucoup d'objets d'occasion ont été restaurés par nos soins, jusqu'à l'éclairage de la façade.",
+    caps: ["Illumination de la façade", "Chambre style Marquis", "Salle de bain industrielle"],
   },
   {
+    key: "bou",
     place: "Boulogne-Billancourt",
-    title: "Appartement",
-    text: "Un appartement tout en matières naturelles : bois massif et travertin.",
-    mats: [
-      { label: "Bois massif", cls: "rp-mat-wood" },
-      { label: "Travertin", cls: "rp-mat-travertine" },
-      { label: "Blanc cassé", style: { background: "#efeae0" } },
-    ],
+    title: "Un appartement pour une jeune famille",
+    text: "Rénovation complète d'un appartement, pensée pour un jeune couple et ses deux enfants.",
+    caps: ["Salle de bain", "Baignoire et faïence", "Étagère suspendue en bois"],
   },
   {
+    key: "p5",
     place: "Paris 5e",
-    title: "Appartement et terrasse",
-    text: "Parquet à bâton rompu à l'intérieur, terrasse habillée de zellige à l'extérieur.",
-    mats: [
-      { label: "Bâton rompu", cls: "rp-mat-herringbone" },
-      { label: "Zellige", cls: "rp-mat-zellige" },
-      { label: "Blanc", style: { background: "#f3f0ea" } },
-    ],
+    title: "Un peu de nature au cœur de Paris",
+    text: "Cuisine sur mesure en bois massif et salle de bain en travertin, pour garder le charme parisien.",
+    caps: ["Plan de travail en bois massif", "Îlot sur mesure", "Salle de bain en travertin"],
   },
   {
+    key: "gar",
     place: "Garches",
-    title: "Réagencement",
-    text: "Peinture, sols et redistribution : une salle de bain supprimée au profit d'une chambre.",
-    mats: [
-      { label: "Peinture", style: { background: "#c9cfc4" } },
-      { label: "Sol", cls: "rp-mat-wood" },
-      { label: "Plâtre", style: { background: "#eceae6" } },
-    ],
+    title: "Un coup d'éclat",
+    text: "Murs repeints, sols clairs, et une salle de bain supprimée pour agrandir une chambre.",
+    caps: ["Parquet à bâton rompu", "Escalier en béton ciré", "Terrasse en zellige"],
   },
-] as {
-  place: string;
-  title: string;
-  text: string;
-  mats: { label: string; cls?: string; style?: React.CSSProperties }[];
-}[];
+];
 
 export const TEAM = [
   { name: "Nazarii", role: "Gérant · Responsable de clientèle" },
@@ -100,12 +81,30 @@ export const TEAM = [
   { name: "Pavel", role: "Plaquiste · Peintre" },
 ];
 
-export const STEPS = [
-  { t: "Visite et écoute", d: "Nous venons sur place, prenons les cotes et écoutons votre projet." },
-  { t: "Plans et devis détaillé", d: "Chaque poste est chiffré ligne par ligne, plans à l'appui." },
-  { t: "Matériaux et livraison", d: "Les fournitures sont calculées et livrées au plus tôt pour un chantier bien organisé." },
-  { t: "Travaux tous corps d'état", d: "Une seule équipe coordonne tous les métiers, du gros œuvre aux finitions." },
-  { t: "Réception", d: "Nous parcourons le chantier ensemble, jusqu'au dernier détail." },
+/* ---------- 3D apartment: the renovation told by scroll ---------- */
+
+export type FloorId = "parquet" | "beton" | "damier";
+export const FLOORS: { id: FloorId; label: string; swatch: string }[] = [
+  { id: "parquet", label: "Parquet bâton rompu", swatch: "repeating-linear-gradient(45deg,#b98a5b 0 5px,#9c6f43 5px 10px)" },
+  { id: "beton", label: "Béton ciré", swatch: "linear-gradient(135deg,#c9c1b4,#a79f92)" },
+  { id: "damier", label: "Carrelage damier", swatch: "conic-gradient(#efe6d6 25%,#2b2a28 0 50%,#efe6d6 0 75%,#2b2a28 0) 0 0/12px 12px" },
+];
+export const PAINTS = [
+  { label: "Blanc cassé", hex: "#efe8dc" },
+  { label: "Pink", hex: "#e6b3ab" },
+  { label: "Sauge", hex: "#a8b39b" },
+  { label: "Terracotta", hex: "#c8805c" },
+];
+
+export const CHAPTERS = [
+  { k: "", t: "", d: "", tags: [] as string[] },
+  { k: "L'existant", t: "On commence par regarder.", d: "Une cuisine fermée, des sols fatigués, une salle de bain d'un autre âge. Nous relevons chaque cote avant de toucher à quoi que ce soit.", tags: ["Visite", "Relevé", "Devis détaillé"] },
+  { k: "Démolition", t: "La cloison tombe.", d: "En jaune, ce qui disparaît. La cuisine s'ouvre sur le séjour et la lumière traverse enfin l'appartement.", tags: ["Dépose", "Évacuation", "Protection"] },
+  { k: "Construction", t: "Un mur neuf se lève.", d: "En rouge, ce qui se construit : la cloison d'une douche à l'italienne. Les réseaux passent avant de refermer.", tags: ["Plâtrerie", "Plomberie", "Électricité"] },
+  { k: "Sols", t: "Pièce après pièce, le sol arrive.", d: "Parquet à bâton rompu dans les pièces de vie, carrelage dans la salle de bain.", tags: ["Parquet", "Carrelage", "Béton ciré"] },
+  { k: "Peinture", t: "Les murs prennent leur couleur.", d: "Enduit, ponçage, puis deux couches. La finition est la seule chose que vous verrez — elle doit être parfaite.", tags: ["Enduit", "Peinture"] },
+  { k: "Agencement", t: "Et la vie s'installe.", d: "Cuisine, dressing et rangements fabriqués sur mesure. Les matériaux sont calculés et livrés au plus tôt.", tags: ["Menuiserie", "Livraison"] },
+  { k: "À vous", t: "Maintenant, c'est votre projet.", d: "Faites tourner l'appartement, changez le sol et la couleur des murs.", tags: [] },
 ];
 
 /* ---------- Floor plan (1 unit = 2 cm) ---------- */
@@ -137,72 +136,10 @@ export const WINDOWS = [
   { x1: 20, y1: 290, x2: 20, y2: 360 },
 ];
 
-// leaf line + swing arc
-export const DOORS = [
-  "M290 250V210M290 210A40 40 0 0 1 330 250",
-  "M350 250V210M350 210A40 40 0 0 1 390 250",
-  "M260 300H220M220 300A40 40 0 0 0 260 340",
-  "M400 300H440M440 300A40 40 0 0 1 400 340",
-  "M310 400V360M310 360A40 40 0 0 1 350 400",
-];
-
-export type RoomId = "sejour" | "cuisine" | "chambre" | "entree" | "sdb";
-export const ROOMS: {
-  id: RoomId;
-  name: string;
-  area: string;
-  x: number; y: number; w: number; h: number;
-  lx: number; ly: number; // label position, clear of walls and furniture
-  intro: string;
-  works: [string, string][];
-}[] = [
-  {
-    id: "sejour", name: "Séjour", area: "29,4 m²", x: 20, y: 20, w: 320, h: 230, lx: 250, ly: 105,
-    intro: "La cloison de la cuisine tombe : le séjour gagne la lumière des deux fenêtres.",
-    works: [
-      ["Parquet", "Pose à bâton rompu, ponçage et finition."],
-      ["Peinture et enduit", "Murs et plafonds lissés, finition mate."],
-      ["Menuiserie intérieure", "Bibliothèque et rangements sur mesure."],
-      ["Électricité", "Éclairage repensé, prises et commandes déplacées."],
-    ],
-  },
-  {
-    id: "cuisine", name: "Cuisine", area: "22,1 m²", x: 340, y: 20, w: 240, h: 230, lx: 450, ly: 150,
-    intro: "Ouverte sur le séjour, organisée autour d'un îlot central.",
-    works: [
-      ["Plâtrerie", "Dépose de la cloison, reprise des plafonds."],
-      ["Chauffage et plomberie", "Alimentations et évacuations déplacées vers l'îlot."],
-      ["Carrelage", "Sol et crédence, pierre ou zellige."],
-      ["Béton ciré", "Plan de travail continu, sans joints."],
-    ],
-  },
-  {
-    id: "chambre", name: "Chambre", area: "14,4 m²", x: 20, y: 250, w: 240, h: 150, lx: 66, ly: 335,
-    intro: "Une chambre calme et bien isolée, avec un dressing intégré.",
-    works: [
-      ["Isolation thermique par l'intérieur", "Doublage isolant du mur de façade."],
-      ["Menuiserie intérieure", "Dressing toute hauteur sur mesure."],
-      ["Parquet", "Continuité du sol avec le séjour."],
-      ["Peinture et enduit", "Teintes choisies avec vous au showroom."],
-    ],
-  },
-  {
-    id: "entree", name: "Entrée", area: "8,4 m²", x: 260, y: 250, w: 140, h: 150, lx: 330, ly: 322,
-    intro: "La première impression : des rangements discrets et une belle lumière.",
-    works: [
-      ["Menuiserie intérieure", "Portes et placards alignés."],
-      ["Électricité", "Tableau remis aux normes, éclairage d'accueil."],
-      ["Peinture et enduit", "Finitions résistantes pour un lieu de passage."],
-    ],
-  },
-  {
-    id: "sdb", name: "Salle de bain", area: "10,8 m²", x: 400, y: 250, w: 180, h: 150, lx: 490, ly: 368,
-    intro: "Une cloison neuve dessine une douche à l'italienne.",
-    works: [
-      ["Plâtrerie", "Cloison hydrofuge de la douche."],
-      ["Chauffage et plomberie", "Douche à l'italienne, vasque, sèche-serviettes."],
-      ["Carrelage", "Faïence et sol, étanchéité sous carrelage."],
-      ["Béton ciré", "Alternative continue pour les murs et le sol."],
-    ],
-  },
+export const PLAN_ROOMS = [
+  { id: "sejour", x: 20, y: 20, w: 320, h: 230 },
+  { id: "cuisine", x: 340, y: 20, w: 240, h: 230 },
+  { id: "chambre", x: 20, y: 250, w: 240, h: 150 },
+  { id: "entree", x: 260, y: 250, w: 140, h: 150 },
+  { id: "sdb", x: 400, y: 250, w: 180, h: 150 },
 ];

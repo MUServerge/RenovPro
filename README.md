@@ -30,11 +30,16 @@ HTML/localStorage prototype into a production Next.js app.
 
 ## Public site (`/site`)
 
-A French marketing site for Renov PRO lives at `/site` (no login, no database):
-self-drawing blueprint hero, interactive floor plan (existant / travaux / projet),
-wall cross-section, budget estimator, projects, team, showroom and contact.
+A French marketing site for Renov PRO lives at `/site` (no login, no database).
+It is scroll-driven: a 3D apartment (three.js) is renovated as the visitor
+scrolls — demolition, new wall, floors, paint, furniture — then becomes a
+playground (orbit, floor and wall colour). Below it: trades with photos, a
+horizontal projects rail, on-site photos, budget estimator, team, showroom, contact.
 
-- Content (contacts, services, projects, team, plan geometry): `src/components/site/data.ts`
+- Content (contacts, services, projects, team, story chapters, plan geometry):
+  `src/components/site/data.ts`
+- 3D scene and its scroll timeline: `src/components/site/Apartment3D.tsx`
+- Photos: `public/site/` (taken from renovprofrance.fr)
 - Estimator price grid (placeholder market ranges — set the company's own rates):
   `src/components/site/Estimator.tsx`
 

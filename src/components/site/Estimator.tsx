@@ -60,15 +60,15 @@ export default function Estimator() {
     <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
       <div className="space-y-9">
         <fieldset>
-          <legend className="text-xs uppercase tracking-[0.2em] text-rp-stone">Type de bien</legend>
-          <div className="mt-3 inline-flex border border-rp-ink/20">
+          <legend className="text-xs uppercase tracking-[0.2em] text-rp-ink/60">Type de bien</legend>
+          <div className="mt-3 inline-flex overflow-hidden rounded-full border border-rp-ink/20">
             {(["Appartement", "Maison"] as const).map((b) => (
               <button
                 key={b}
                 type="button"
                 aria-pressed={bien === b}
                 onClick={() => setBien(b)}
-                className={`px-6 py-2.5 text-sm transition ${bien === b ? "bg-rp-ink text-rp-paper" : "hover:bg-rp-ink/5"}`}
+                className={`px-6 py-2.5 text-sm transition ${bien === b ? "bg-rp-ink text-rp-bone" : "hover:bg-rp-ink/5"}`}
               >
                 {b}
               </button>
@@ -78,10 +78,10 @@ export default function Estimator() {
 
         <div>
           <div className="flex items-baseline justify-between">
-            <label htmlFor="rp-surface" className="text-xs uppercase tracking-[0.2em] text-rp-stone">
+            <label htmlFor="rp-surface" className="text-xs uppercase tracking-[0.2em] text-rp-ink/60">
               Surface à rénover
             </label>
-            <output htmlFor="rp-surface" className="font-display text-4xl tabular-nums">
+            <output htmlFor="rp-surface" className="font-display text-5xl font-semibold tabular-nums tracking-[-0.02em]">
               {surface} <span className="text-xl">m²</span>
             </output>
           </div>
@@ -95,14 +95,14 @@ export default function Estimator() {
             onChange={(e) => setSurface(Number(e.target.value))}
             className="rp-range mt-5"
           />
-          <div className="mt-2 flex justify-between text-xs text-rp-stone">
+          <div className="mt-2 flex justify-between text-xs text-rp-ink/60">
             <span>15 m²</span>
             <span>300 m²</span>
           </div>
         </div>
 
         <fieldset>
-          <legend className="text-xs uppercase tracking-[0.2em] text-rp-stone">Niveau de rénovation</legend>
+          <legend className="text-xs uppercase tracking-[0.2em] text-rp-ink/60">Niveau de rénovation</legend>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {LEVELS.map((l) => (
               <button
@@ -110,19 +110,19 @@ export default function Estimator() {
                 type="button"
                 aria-pressed={level === l.id}
                 onClick={() => setLevel(l.id)}
-                className={`border p-4 text-left transition ${
-                  level === l.id ? "border-rp-brass bg-rp-brass/10" : "border-rp-ink/20 hover:border-rp-ink/50"
+                className={`rounded-2xl border p-4 text-left transition ${
+                  level === l.id ? "border-rp-clay bg-rp-clay text-rp-night" : "border-rp-ink/20 hover:border-rp-ink/50"
                 }`}
               >
                 <span className="block font-medium leading-snug">{l.label}</span>
-                <span className="mt-1 block text-sm text-rp-stone">{l.desc}</span>
+                <span className="mt-1 block text-sm opacity-70">{l.desc}</span>
               </button>
             ))}
           </div>
         </fieldset>
 
         <fieldset>
-          <legend className="text-xs uppercase tracking-[0.2em] text-rp-stone">Postes à ajouter</legend>
+          <legend className="text-xs uppercase tracking-[0.2em] text-rp-ink/60">Postes à ajouter</legend>
           <div className="mt-3 flex flex-wrap gap-2.5">
             {OPTIONS.map((o) => {
               const on = opts.includes(o.id);
@@ -132,8 +132,8 @@ export default function Estimator() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggle(o.id)}
-                  className={`border px-4 py-2 text-sm transition ${
-                    on ? "border-rp-ink bg-rp-ink text-rp-paper" : "border-rp-ink/25 hover:border-rp-ink/60"
+                  className={`rounded-full border px-4 py-2 text-sm transition ${
+                    on ? "border-rp-ink bg-rp-ink text-rp-bone" : "border-rp-ink/25 hover:border-rp-ink/60"
                   }`}
                 >
                   {on ? "✓ " : "+ "}
@@ -145,23 +145,23 @@ export default function Estimator() {
         </fieldset>
       </div>
 
-      <aside className="rp-grid self-start p-7 text-rp-paper sm:p-9 lg:sticky lg:top-24">
-        <p className="text-xs uppercase tracking-[0.2em] text-rp-line">Estimation indicative</p>
-        <p aria-live="polite" className="mt-4 font-display text-[2.6rem] leading-none tabular-nums sm:text-5xl">
-          {fmt(lo)} – {fmt(hi)} <span className="text-2xl">€ HT</span>
+      <aside className="self-start rounded-[2rem] bg-rp-night p-7 text-rp-bone sm:p-10 lg:sticky lg:top-24">
+        <p className="text-xs uppercase tracking-[0.2em] text-rp-clay">Estimation indicative</p>
+        <p aria-live="polite" className="mt-4 font-display text-[11vw] font-semibold leading-[0.95] tracking-[-0.03em] tabular-nums sm:text-6xl lg:text-[3.6vw]">
+          {fmt(lo)} <span className="font-serif font-normal italic text-rp-clay">à</span> {fmt(hi)} <span className="text-2xl">€ HT</span>
         </p>
         <dl className="mt-7 space-y-2 border-t border-white/15 pt-5 text-sm">
-          <div className="flex justify-between gap-4"><dt className="text-rp-line/80">Bien</dt><dd>{bien} · {surface} m²</dd></div>
-          <div className="flex justify-between gap-4"><dt className="text-rp-line/80">Niveau</dt><dd className="text-right">{lv.label}</dd></div>
-          <div className="flex justify-between gap-4"><dt className="text-rp-line/80">Postes</dt><dd className="text-right">{optLabels.join(", ") || "—"}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-rp-bone/55">Bien</dt><dd>{bien} · {surface} m²</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-rp-bone/55">Niveau</dt><dd className="text-right">{lv.label}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-rp-bone/55">Postes</dt><dd className="text-right">{optLabels.join(", ") || "—"}</dd></div>
         </dl>
         <a
           href={mailto}
-          className="mt-7 block bg-rp-brass px-5 py-3.5 text-center text-[13px] font-medium uppercase tracking-[0.14em] text-rp-navy transition hover:bg-rp-paper"
+          className="mt-7 block rounded-full bg-rp-clay px-5 py-4 text-center font-medium text-rp-night transition hover:bg-rp-bone"
         >
           Recevoir un devis précis
         </a>
-        <p className="mt-4 text-xs leading-relaxed text-rp-line/70">
+        <p className="mt-4 text-xs leading-relaxed text-rp-bone/50">
           Fourchette donnée à titre indicatif, sans valeur contractuelle. Seule une visite sur place permet d&apos;établir
           un devis détaillé.
         </p>
