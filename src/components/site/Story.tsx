@@ -96,7 +96,7 @@ export default function Story() {
         {/* chapters */}
         {chapter > 0 && (
           <div className="pointer-events-none absolute inset-x-0 bottom-0 px-5 pb-7 pt-24 lg:inset-y-0 lg:left-[6vw] lg:right-auto lg:flex lg:w-[28vw] lg:min-w-[360px] lg:flex-col lg:justify-center lg:p-0">
-            <div className="rp-veil-b absolute inset-0 lg:hidden" />
+            <div className="rp-veil-c absolute inset-0 lg:hidden" />
             <div key={chapter} className="rp-rise relative">
               <p className="flex items-center gap-3 text-xs font-bold text-white/60">
                 <span className="h-0.5 w-7 bg-rp-clay" />
@@ -155,7 +155,7 @@ export default function Story() {
           })}
         </ol>
         <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10">
-          <div ref={barRef} className="h-full origin-left bg-gradient-to-r from-rp-clay to-rp-blush" style={{ transform: "scaleX(0)" }} />
+          <div ref={barRef} className="h-full origin-left bg-rp-clay" style={{ transform: "scaleX(0)" }} />
         </div>
         {gl && pct < 100 && (
           <p className="pointer-events-none absolute right-5 top-24 text-xs font-semibold text-white/60 lg:right-[3vw]">

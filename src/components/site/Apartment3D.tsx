@@ -14,7 +14,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
  *
  * Model: "apartment floor plan" by SrMonteiro (Sketchfab), CC BY 4.0.
  */
-export const FREE_AT = 7.15;
+export const FREE_AT = 7; // same moment the room buttons appear
 
 // Rooms the visitor can fly to in free mode: [label, targetX, targetZ, distance factor]
 export const ROOMS: [string, number, number, number][] = [
@@ -59,11 +59,10 @@ const FRAG = /* glsl */ `
   uniform sampler2D map;
   uniform bool uUseMap;
   uniform bool uCap;
-  uniform vec3 uColor;
+  uniform vec3 uColor, uAccent;
   uniform float uClipY, uClay, uWipe, uGlow, uFade;
   varying vec2 vUv;
   varying vec3 vW;
-  const vec3 YELLOW = vec3(0.98, 0.6, 0.04);
   void main() {
     if (vW.y > uClipY) discard;
     vec3 col = uUseMap ? texture2D(map, vUv).rgb : uColor;
@@ -74,8 +73,8 @@ const FRAG = /* glsl */ `
     float m = uClay * smoothstep(uWipe - 0.3, uWipe + 0.3, vW.z);
     col = mix(col, clay, m);
     // bright line where the finishes arrive, and along the cut
-    col += YELLOW * uClay * (1.0 - smoothstep(0.0, 0.16, abs(vW.z - uWipe))) * 1.4;
-    col = mix(col, YELLOW, uGlow * (1.0 - smoothstep(0.0, 0.035, uClipY - vW.y)));
+    col += uAccent * uClay * (1.0 - smoothstep(0.0, 0.16, abs(vW.z - uWipe))) * 1.4;
+    col = mix(col, uAccent, uGlow * (1.0 - smoothstep(0.0, 0.035, uClipY - vW.y)));
     gl_FragColor = vec4(col, uFade);
     #include <colorspace_fragment>
   }`;
@@ -119,6 +118,8 @@ export default function Apartment3D({
     controls.maxPolarAngle = 1.25;
     controls.enabled = false;
 
+    const rgb = getComputedStyle(el).getPropertyValue("--rp-a").trim().split(/\s+/).map(Number);
+    const accent = { value: rgb.length === 3 ? new THREE.Color(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255) : new THREE.Color(1, 1, 1) };
     const shared = { uClipY: { value: FULL }, uClay: { value: 0 }, uWipe: { value: 99 }, uGlow: { value: 0 } };
     const extras: { mesh: THREE.Mesh; y: number; fade?: { value: number }; at: number }[] = [];
     const disposables: { dispose(): void }[] = [];
@@ -159,6 +160,7 @@ export default function Apartment3D({
               uCap: { value: !extra },
               uColor: { value: src.color.clone() },
               uFade: fade,
+              uAccent: accent,
               ...(extra ? { uClipY: { value: 99 }, uClay: { value: 0 }, uWipe: { value: 99 }, uGlow: { value: 0 } } : shared),
             },
           });

@@ -14,8 +14,8 @@ const config: Config = {
           ink: "#1d1b19",
           bone: "#ffffff",
           cream: "#f5f4f1",
-          clay: "#FDCE3A",
-          blush: "#F69237",
+          clay: "rgb(var(--rp-a) / <alpha-value>)",
+          blush: "rgb(var(--rp-a2) / <alpha-value>)",
           mute: "#77726c",
         },
         brand: {
