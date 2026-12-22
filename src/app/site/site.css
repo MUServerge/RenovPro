@@ -39,7 +39,7 @@ html:has(.rp) body {
 /* the one accent (see --rp-a / --rp-a2 on .rp) */
 .rp-btn {
   display: inline-block;
-  border-radius: 999px;
+  border-radius: 3px;
   padding: 0.95rem 2rem;
   font-weight: 700;
   font-size: 0.9rem;
@@ -53,7 +53,7 @@ html:has(.rp) body {
 }
 .rp-btn-line {
   display: inline-block;
-  border-radius: 999px;
+  border-radius: 3px;
   padding: 0.9rem 1.9rem;
   font-weight: 700;
   font-size: 0.9rem;
