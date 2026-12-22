@@ -26,6 +26,9 @@ html:has(.rp) body {
 .rp-veil-b {
   background: linear-gradient(to top, #131313 30%, rgba(19, 19, 19, 0.6) 48%, transparent 62%);
 }
+.rp-veil-h {
+  background: linear-gradient(to top, #131313 42%, rgba(19, 19, 19, 0.78) 58%, transparent 80%);
+}
 .rp-veil-c {
   background: linear-gradient(to top, #131313 72%, rgba(19, 19, 19, 0.7) 88%, transparent);
 }
@@ -242,5 +245,52 @@ html:has(.rp) body {
   .rp-reveal .rp-zoom img {
     clip-path: none;
     transform: none;
+  }
+}
+
+/* hero headline: each line slides up from behind its own edge */
+.rp-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.rp-line > span {
+  display: block;
+  animation: rp-line 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes rp-line {
+  from {
+    transform: translateY(110%);
+  }
+}
+/* scroll cue: a short line with a travelling highlight */
+.rp-cue {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 1px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+}
+.rp-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--rp-a));
+  animation: rp-cue 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes rp-cue {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-line > span,
+  .rp-cue::after {
+    animation: none;
   }
 }

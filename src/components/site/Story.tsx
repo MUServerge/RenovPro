@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ROOMS } from "./Apartment3D";
-import { CHAPTERS } from "./data";
+import { CHAPTERS, SERVICES } from "./data";
 
 const Apartment3D = dynamic(() => import("./Apartment3D"), { ssr: false });
 
@@ -74,27 +74,59 @@ export default function Story() {
         {/* hero */}
         <div
           ref={heroRef}
-          className="pointer-events-none absolute inset-0 flex flex-col justify-end px-5 pb-[12svh] pt-24 lg:justify-center lg:px-[6vw] lg:pb-0"
+          className="pointer-events-none absolute inset-0 flex flex-col justify-end px-5 pb-[9svh] pt-24 lg:justify-center lg:px-[6vw] lg:pb-[15vh]"
         >
-          <div className="rp-veil-b absolute inset-0 lg:hidden" />
-          <span className="rp-ghost !left-[5vw] !top-[16vh] hidden lg:block">Rénovation</span>
-          <h1 className="rp-rise relative max-w-[14ch] text-[10.5vw] font-extrabold leading-[1.05] sm:text-6xl lg:text-[4.6vw]">
-            Construction et rénovation luxe et <span className="text-rp-clay">haut de gamme</span>
+          <div className="rp-veil-h absolute inset-0 lg:hidden" />
+          <p className="rp-rise relative flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-white/60 sm:text-[11px]">
+            <span className="h-px w-8 bg-rp-clay" />
+            Entreprise tous corps d&apos;état
+          </p>
+          <h1 className="relative mt-4 text-[11.5vw] font-extrabold leading-[0.98] tracking-[-0.02em] sm:text-7xl lg:mt-6 lg:text-[4.4vw]">
+            {["Construction", "et rénovation", "luxe et"].map((line, n) => (
+              <span key={line} className="rp-line">
+                <span style={{ animationDelay: `${0.1 + n * 0.09}s` }}>{line}</span>
+              </span>
+            ))}
+            <span className="rp-line">
+              <span className="text-rp-clay" style={{ animationDelay: ".37s" }}>
+                haut de gamme
+              </span>
+            </span>
           </h1>
-          <p className="rp-rise relative mt-5 max-w-md text-base text-white/75 sm:text-lg" style={{ animationDelay: ".15s" }}>
+          <p className="rp-rise relative mt-5 max-w-sm border-l-2 border-rp-clay pl-4 text-base text-white/75 [@media(max-height:700px)]:hidden sm:text-lg lg:mt-7 lg:[@media(max-height:700px)]:block" style={{ animationDelay: ".5s" }}>
             Notre objectif est de délivrer un service cinq-étoiles
           </p>
-          <div className="rp-rise pointer-events-auto relative mt-8 flex flex-wrap items-center gap-4" style={{ animationDelay: ".3s" }}>
+          <div className="rp-rise pointer-events-auto relative mt-7 flex flex-wrap items-center gap-x-5 gap-y-4 sm:gap-x-7 lg:mt-9" style={{ animationDelay: ".62s" }}>
             <Link href="/site/contact" className="rp-btn">
               Nous contacter
             </Link>
-            <Link href="/site/realisations" className="rp-btn-line">
-              Nos réalisations
+            <Link href="/site/realisations" className="group inline-flex items-center gap-3 text-sm font-bold">
+              <span className="underline decoration-rp-clay decoration-2 underline-offset-8">Nos réalisations</span>
+              <span aria-hidden className="transition-transform group-hover:translate-x-1.5">
+                →
+              </span>
             </Link>
           </div>
-          <p className="rp-rise relative mt-10 hidden text-xs font-semibold text-white/50 lg:block" style={{ animationDelay: ".45s" }}>
-            ↓ Faites défiler : la rénovation d&apos;un appartement, étape par étape
-          </p>
+
+          {/* facts and scroll cue along the bottom edge (wide screens) */}
+          <div className="rp-rise absolute inset-x-[6vw] bottom-[5vh] hidden items-end justify-between lg:flex" style={{ animationDelay: ".8s" }}>
+            <dl className="grid grid-cols-3 gap-[2.5vw] border-t border-white/15 pt-4">
+              {[
+                [String(SERVICES.length), "corps de métier"],
+                ["Paris", "Île-de-France et tout l'Hexagone"],
+                ["Showroom", "Saint-Germain-en-Laye"],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-xl font-extrabold leading-none">{k}</dt>
+                  <dd className="mt-1.5 text-xs text-white/55">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">
+              Défiler
+              <span className="rp-cue" />
+            </p>
+          </div>
         </div>
 
         {/* chapters */}

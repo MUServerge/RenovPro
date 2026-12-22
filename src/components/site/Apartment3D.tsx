@@ -27,7 +27,7 @@ export const ROOMS: [string, number, number, number][] = [
 
 // Camera per chapter: [azimuth, polar, distance factor, targetX, targetZ]
 const VIEWS = [
-  [0.7, 0.9, 1.14, 0, 0],
+  [0.7, 0.9, 1.2, 0, 0],
   [0.0, 0.1, 1.04, 0, 0],
   [0.5, 0.72, 1.0, 0, 0],
   [-0.55, 0.75, 0.97, 0, 0],
@@ -190,7 +190,7 @@ export default function Apartment3D({
       const wide = w >= 960; // same breakpoint as the text layout
       baseDist = wide ? Math.max(24, 38 / aspect) : 19.5 / aspect;
       // on wide screens the text sits on the left: shift the model right
-      camera.setViewOffset(w, h, wide ? -0.2 * w : 0, wide ? 0 : h * 0.16, w, h);
+      camera.setViewOffset(w, h, wide ? -0.22 * w : 0, wide ? 0 : h * 0.16, w, h);
     };
     const ro = new ResizeObserver(resize);
     ro.observe(el);
