@@ -1,8 +1,8 @@
 /* Public marketing site — scoped under .rp */
 .rp {
   /* accent colour as RGB channels: change these two to re-theme the site */
-  --rp-a: 253 206 58;
-  --rp-a2: 232 184 36; /* darker shade for hover */
+  --rp-a: 214 190 152;
+  --rp-a2: 190 164 122; /* darker shade for hover */
   background: #fff;
   color: #1d1b19;
   overflow-x: clip;
