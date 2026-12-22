@@ -60,7 +60,7 @@ export default function SiteFooter() {
           <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-white/70">
             {SERVICES.map((s) => (
               <li key={s.name}>
-                <Link href="/site/prestations" className={a}>
+                <Link href={`/site/prestations#${s.slug}`} className={a}>
                   {s.name}
                 </Link>
               </li>

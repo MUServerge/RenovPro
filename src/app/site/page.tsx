@@ -38,7 +38,7 @@ export default function HomePage() {
           {SERVICES.map((s, n) => (
             <li key={s.name}>
               <Reveal delay={(n % 5) * 60}>
-                <Link href="/site/prestations" className="rp-zoom group relative block aspect-[4/5]">
+                <Link href={`/site/prestations#${s.slug}`} className="rp-zoom group relative block aspect-[4/5]">
                   <img src={`/site/${s.img}.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
                   <span className="absolute inset-0 bg-rp-night/45 transition group-hover:bg-rp-night/20" />
                   <span className="absolute inset-x-0 bottom-0 p-4 text-base font-extrabold leading-tight text-white lg:text-lg">

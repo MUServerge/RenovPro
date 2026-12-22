@@ -19,17 +19,18 @@ export const CONTACT = {
 };
 
 // Texts below are taken from renovprofrance.fr (spelling lightly corrected).
+// `clip` is an optional jobsite video in /public/site/video.
 export const SERVICES = [
-  { name: "Peinture et enduit", img: "svc-peinture", text: "Spécialisée dans l'application des peintures et des enduits au pistolet, Renov PRO accompagne les particuliers comme les professionnels dans tous leurs projets." },
-  { name: "Béton ciré", img: "svc-beton", text: "Spatulable ou taloché, en épaisseur de 2 à 3 mm, le béton ciré se distingue par ses aspects de matière et de nuances, aussi bien sur sols, murs et escaliers." },
-  { name: "Isolation thermique par l'intérieur", img: "svc-iti", text: "" },
-  { name: "Mousse PU", img: "svc-pu", text: "" },
-  { name: "Carrelage", img: "svc-carrelage", text: "Le savoir-faire artisanal de nos carreleurs vous garantit une pose soignée, des joints fins et un rendu harmonieux." },
-  { name: "Parquet", img: "svc-parquet", text: "Naturel, noble et robuste, le parquet massif est le revêtement idéal pour conférer à son intérieur chaleur, charme et élégance." },
-  { name: "Menuiserie intérieure", img: "svc-menuiserie", text: "Grâce à notre atelier mobile de fabrication, nous pouvons vous fabriquer des meubles sur mesure afin de répondre parfaitement à vos besoins." },
-  { name: "Plâtrerie", img: "svc-platrerie", text: "" },
-  { name: "Électricité", img: "svc-elec", text: "Renov PRO réalise des travaux d'installations électriques neuves et des mises aux normes lors des travaux de rénovation." },
-  { name: "Chauffage et plomberie", img: "svc-plomberie", text: "" },
+  { name: "Peinture et enduit", slug: "peinture", img: "svc-peinture", clip: "v-plafond", text: "Spécialisée dans l'application des peintures et des enduits au pistolet, Renov PRO accompagne les particuliers comme les professionnels dans tous leurs projets." },
+  { name: "Béton ciré", slug: "beton-cire", img: "svc-beton", clip: "v-beton", text: "Spatulable ou taloché, en épaisseur de 2 à 3 mm, le béton ciré se distingue par ses aspects de matière et de nuances, aussi bien sur sols, murs et escaliers." },
+  { name: "Isolation thermique par l'intérieur", slug: "isolation", img: "svc-iti", clip: "", text: "" },
+  { name: "Mousse PU", slug: "mousse-pu", img: "svc-pu", clip: "", text: "" },
+  { name: "Carrelage", slug: "carrelage", img: "svc-carrelage", clip: "", text: "Le savoir-faire artisanal de nos carreleurs vous garantit une pose soignée, des joints fins et un rendu harmonieux." },
+  { name: "Parquet", slug: "parquet", img: "svc-parquet", clip: "", text: "Naturel, noble et robuste, le parquet massif est le revêtement idéal pour conférer à son intérieur chaleur, charme et élégance." },
+  { name: "Menuiserie intérieure", slug: "menuiserie", img: "svc-menuiserie", clip: "", text: "Grâce à notre atelier mobile de fabrication, nous pouvons vous fabriquer des meubles sur mesure afin de répondre parfaitement à vos besoins." },
+  { name: "Plâtrerie", slug: "platrerie", img: "svc-platrerie", clip: "v-platrerie", text: "" },
+  { name: "Électricité", slug: "electricite", img: "svc-elec", clip: "v-elec", text: "Renov PRO réalise des travaux d'installations électriques neuves et des mises aux normes lors des travaux de rénovation." },
+  { name: "Chauffage et plomberie", slug: "plomberie", img: "svc-plomberie", clip: "", text: "" },
 ];
 
 export const PROJECTS = [
