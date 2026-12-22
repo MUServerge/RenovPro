@@ -15,6 +15,7 @@ export default function Story() {
   const progress = useRef(0);
   const heroRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [chapter, setChapter] = useState(0);
   const [focus, setFocus] = useState(0);
   const [pct, setPct] = useState(0);
@@ -24,6 +25,8 @@ export default function Story() {
     const onScroll = () => {
       const el = wrap.current;
       if (!el) return;
+      // some mobile browsers report viewport units wrongly: size the stage from the real window
+      if (stage.current) stage.current.style.height = `${window.innerHeight}px`;
       const r = el.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)));
       const u = p * SEGMENTS;
@@ -55,8 +58,8 @@ export default function Story() {
   };
 
   return (
-    <section ref={wrap} id="top" className="relative" style={{ height: `${SEGMENTS * 95}vh` }}>
-      <div className="rp-dark sticky top-0 h-[100dvh] overflow-hidden">
+    <section ref={wrap} id="top" className="rp-dark relative" style={{ height: `${SEGMENTS * 95}vh` }}>
+      <div ref={stage} className="rp-dark sticky top-0 h-[100dvh] overflow-hidden">
         {gl ? (
           <div className={`absolute inset-0 ${free ? "" : "pointer-events-none"}`}>
             <Apartment3D progress={progress} focus={focus} onReady={setGl} onLoad={setPct} />
