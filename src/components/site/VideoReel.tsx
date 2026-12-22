@@ -7,6 +7,7 @@ const CLIPS = [
   ["v-pistolet", "Peinture au pistolet"],
   ["v-beton", "Béton ciré"],
   ["v-plafond", "Peinture et enduit"],
+  ["v-elec", "Électricité"],
   ["v-facade", "Sur le chantier"],
   ["v-platrerie", "Plâtrerie"],
   ["v-enduit", "Béton ciré"],
@@ -35,7 +36,7 @@ export default function VideoReel() {
   return (
     <ul
       ref={host}
-      className="rp-noscroll -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-4 lg:overflow-visible lg:px-0"
+      className="rp-noscroll -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-7 lg:gap-3 lg:overflow-visible lg:px-0"
     >
       {CLIPS.map(([file, label]) => (
         <li key={file} className="relative aspect-[9/16] w-[58vw] shrink-0 snap-center overflow-hidden bg-rp-night sm:w-[34vw] lg:w-auto">
