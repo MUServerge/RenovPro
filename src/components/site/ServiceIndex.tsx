@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { SERVICES } from "./data";
+import { useT } from "./useT";
 
 // Side index of the services page: follows the scroll, jumps on click.
 export default function ServiceIndex() {
+  const { t } = useT();
   const [active, setActive] = useState(SERVICES[0].slug);
 
   useEffect(() => {
@@ -20,7 +22,7 @@ export default function ServiceIndex() {
   }, []);
 
   return (
-    <nav aria-label="Prestations" className="sticky top-28 hidden self-start lg:block">
+    <nav aria-label={t("Prestations")} className="sticky top-28 hidden self-start lg:block">
       <ol className="border-l border-rp-ink/15">
         {SERVICES.map((s, n) => {
           const on = s.slug === active;
@@ -34,7 +36,7 @@ export default function ServiceIndex() {
                 }`}
               >
                 <span className="w-5 text-[11px] font-bold tabular-nums">{String(n + 1).padStart(2, "0")}</span>
-                {s.name}
+                {t(s.name)}
               </a>
             </li>
           );

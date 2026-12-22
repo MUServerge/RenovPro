@@ -1,11 +1,12 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import Link from "next/link";
+import Link from "./Link";
 import { useState } from "react";
 import GLPhoto from "./GLPhoto";
 import Tilt from "./Tilt";
 import { PROJECTS } from "./data";
+import { useT } from "./useT";
 
 const num = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -15,6 +16,7 @@ const num = (n: number) => String(n + 1).padStart(2, "0");
  * per project with a swipeable photo row.
  */
 export default function ProjectsIndex() {
+  const { t } = useT();
   const [active, setActive] = useState(0);
   const p = PROJECTS[active];
 
@@ -51,7 +53,7 @@ export default function ProjectsIndex() {
             })}
           </ol>
           <p key={p.key} className="rp-rise mt-[4vh] max-w-md border-l-2 border-rp-clay pl-4 text-white/70">
-            {p.text}
+            {t(p.text)}
           </p>
         </div>
 
@@ -60,12 +62,12 @@ export default function ProjectsIndex() {
             const on = n === active;
             return (
               <Tilt key={x.key} max={8} className={`absolute inset-0 transition-opacity duration-500 ${on ? "" : "pointer-events-none opacity-0"}`}>
-                <Link href={`/site/realisations/${x.key}`} aria-hidden={!on} tabIndex={-1} data-cursor="Voir" className={`rp-deck block h-full ${on ? "rp-deck-on" : ""}`}>
+                <Link href={`/site/realisations/${x.key}`} aria-hidden={!on} tabIndex={-1} data-cursor={t("Voir")} className={`rp-deck block h-full ${on ? "rp-deck-on" : ""}`}>
                   <GLPhoto src={`/site/${x.key}-2.jpg`} alt="" eager={!n} className="rp-deck-b" />
-                  <GLPhoto src={`/site/${x.key}-1.jpg`} alt={x.caps[0]} eager={!n} className="rp-deck-a" />
+                  <GLPhoto src={`/site/${x.key}-1.jpg`} alt={t(x.caps[0])} eager={!n} className="rp-deck-a" />
                   <GLPhoto src={`/site/${x.key}-3.jpg`} alt="" eager={!n} className="rp-deck-c" />
                   <span className="rp-deck-tag">
-                    <span className="text-rp-clay">{num(n)}</span> Voir le projet →
+                    <span className="text-rp-clay">{num(n)}</span> {t("Voir le projet")} →
                   </span>
                 </Link>
               </Tilt>
@@ -80,12 +82,12 @@ export default function ProjectsIndex() {
           <li key={x.key}>
             <p className="text-xs font-bold tabular-nums text-rp-clay">{num(n)}</p>
             <h2 className="mt-1 text-4xl font-extrabold leading-tight">{x.place}</h2>
-            <p className="mt-3 text-white/70">{x.text}</p>
+            <p className="mt-3 text-white/70">{t(x.text)}</p>
             <div className="rp-noscroll -mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5">
               {[1, 2, 3].map((k) => (
                 <Link key={k} href={`/site/realisations/${x.key}`} className="relative aspect-[4/5] w-[72vw] shrink-0 snap-center sm:w-[42vw]">
-                  <GLPhoto src={`/site/${x.key}-${k}.jpg`} alt={x.caps[k - 1]} className="h-full" />
-                  <span className="absolute bottom-0 left-0 bg-rp-night/80 px-2.5 py-1 text-[11px] font-semibold">{x.caps[k - 1]}</span>
+                  <GLPhoto src={`/site/${x.key}-${k}.jpg`} alt={t(x.caps[k - 1])} className="h-full" />
+                  <span className="absolute bottom-0 left-0 bg-rp-night/80 px-2.5 py-1 text-[11px] font-semibold">{t(x.caps[k - 1])}</span>
                 </Link>
               ))}
             </div>
@@ -93,7 +95,7 @@ export default function ProjectsIndex() {
               href={`/site/realisations/${x.key}`}
               className="mt-6 inline-flex items-center gap-3 text-sm font-bold underline decoration-rp-clay decoration-2 underline-offset-8"
             >
-              Voir le projet <span aria-hidden>→</span>
+              {t("Voir le projet")} <span aria-hidden>→</span>
             </Link>
           </li>
         ))}

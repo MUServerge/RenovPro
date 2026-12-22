@@ -1,16 +1,17 @@
 import ContactForm from "@/components/site/ContactForm";
 import Reveal from "@/components/site/Reveal";
 import { CONTACT } from "@/components/site/data";
+import { getT, pageMeta } from "@/components/site/i18n-server";
 import { PageHero, Rail, pad } from "@/components/site/ui";
 
-export const metadata = { title: "Contact" };
+export const generateMetadata = pageMeta("Contact");
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { t } = await getT();
   return (
     <>
-      <PageHero ghost="Contact" title="Nous contacter">
-        Nous aimerions être à votre écoute. Basés à Paris, nous réalisons des travaux en région parisienne mais aussi dans
-        tout l&apos;Hexagone.
+      <PageHero ghost="Contact" title={t("Nous contacter")}>
+        {t("Nous aimerions être à votre écoute. Basés à Paris, nous réalisons des travaux en région parisienne mais aussi dans tout l'Hexagone.")}
       </PageHero>
 
       <section className={`${pad} bg-white`}>
@@ -19,7 +20,7 @@ export default function ContactPage() {
           <Reveal>
             <dl className="space-y-8">
               <div>
-                <dt className="text-xs font-bold uppercase tracking-[0.2em] text-rp-mute">Téléphone</dt>
+                <dt className="text-xs font-bold uppercase tracking-[0.2em] text-rp-mute">{t("Téléphone")}</dt>
                 <dd className="mt-2 space-y-1">
                   {[
                     [CONTACT.phoneFixedHref, CONTACT.phoneFixed],
@@ -47,13 +48,13 @@ export default function ContactPage() {
                   </a>
                   {CONTACT.hours.map(([d, h]) => (
                     <p key={d} className="mt-1 text-base text-rp-mute">
-                      {d} : {h}
+                      {t(d)} : {t(h)}
                     </p>
                   ))}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-[0.2em] text-rp-mute">Réseaux</dt>
+                <dt className="text-xs font-bold uppercase tracking-[0.2em] text-rp-mute">{t("Réseaux")}</dt>
                 <dd className="mt-2 flex gap-6 font-bold">
                   {[
                     [CONTACT.instagram, "Instagram"],

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useT } from "./useT";
 
 // Short jobsite clips from renovprofrance.fr (muted, re-encoded small).
 const CLIPS = [
@@ -17,6 +18,7 @@ const CLIPS = [
 
 // A swipeable strip; clips play only while they are on screen.
 export default function VideoReel() {
+  const { t } = useT();
   const host = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -67,10 +69,10 @@ export default function VideoReel() {
   return (
     <div className="relative">
       <div className="absolute -top-[4.6rem] right-0 hidden gap-2 lg:flex">
-        <button type="button" aria-label="Vidéos précédentes" onClick={() => move(-1)} className={arrow}>
+        <button type="button" aria-label={t("Vidéos précédentes")} onClick={() => move(-1)} className={arrow}>
           ←
         </button>
-        <button type="button" aria-label="Vidéos suivantes" onClick={() => move(1)} className={arrow}>
+        <button type="button" aria-label={t("Vidéos suivantes")} onClick={() => move(1)} className={arrow}>
           →
         </button>
       </div>
@@ -80,12 +82,12 @@ export default function VideoReel() {
             key={file}
             data-zoom={`/site/video/${file}.mp4`}
             data-zoom-video
-            data-zoom-label={label}
+            data-zoom-label={t(label)}
             className="relative aspect-[9/16] w-[58vw] shrink-0 snap-center overflow-hidden bg-rp-night sm:w-[34vw] lg:w-[15.5vw] lg:snap-start">
-            <video muted loop playsInline preload="none" poster={`/site/video/${file}.jpg`} aria-label={label} className="h-full w-full object-cover">
+            <video muted loop playsInline preload="none" poster={`/site/video/${file}.jpg`} aria-label={t(label)} className="h-full w-full object-cover">
               <source src={`/site/video/${file}.mp4`} type="video/mp4" />
             </video>
-            <span className="absolute bottom-0 left-0 bg-white px-3 py-1.5 text-xs font-bold text-rp-ink">{label}</span>
+            <span className="absolute bottom-0 left-0 bg-white px-3 py-1.5 text-xs font-bold text-rp-ink">{t(label)}</span>
           </li>
         ))}
       </ul>

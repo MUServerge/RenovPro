@@ -1,18 +1,24 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./Link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CONTACT } from "./data";
 import { PAGES } from "./nav";
+import { localize } from "./i18n";
+import { useT } from "./useT";
 
 export default function SiteNav() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const path = usePathname() ?? "";
+  const raw = usePathname() ?? "";
+  const { t, lang } = useT();
+  // same page in French terms, whatever the language of the address
+  const path = localize("fr", raw);
+  const other = lang === "en" ? "fr" : "en";
 
-  useEffect(() => setOpen(false), [path]);
+  useEffect(() => setOpen(false), [raw]);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -32,7 +38,7 @@ export default function SiteNav() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 text-white transition-[transform,background-color] duration-300 ${solid || open ? "bg-rp-night/95 backdrop-blur" : ""} ${hidden && !open ? "-translate-y-full" : ""}`}>
       <div className="flex h-[72px] items-center justify-between px-5 lg:px-[6vw]">
-        <Link href="/site" aria-label="Renov PRO — accueil">
+        <Link href="/site" aria-label={t("Renov PRO — accueil")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/site/logo.png" alt="Renov PRO — Toujours à vos côtés" className="h-[62px] w-auto invert" />
         </Link>
@@ -46,7 +52,7 @@ export default function SiteNav() {
                 aria-current={on ? "page" : undefined}
                 className={`border-b-2 py-1 transition hover:text-rp-clay ${on ? "border-rp-clay text-rp-clay" : "border-transparent opacity-80 hover:opacity-100"}`}
               >
-                {label}
+                {t(label)}
               </Link>
             );
           })}
@@ -55,9 +61,20 @@ export default function SiteNav() {
           <a href={CONTACT.phoneFixedHref} className="hidden text-sm font-bold xl:block">
             {CONTACT.phoneFixed}
           </a>
+          {/* a plain link on purpose: changing language reloads the page so every text is re-rendered */}
+          <a
+            href={localize(other, path)}
+            hrefLang={other}
+            aria-label={other === "en" ? "English version" : "Version française"}
+            className="flex items-center gap-1.5 text-[13px] font-bold"
+          >
+            <span className={lang === "fr" ? "text-rp-clay" : "opacity-60 hover:opacity-100"}>FR</span>
+            <span className="opacity-30">/</span>
+            <span className={lang === "en" ? "text-rp-clay" : "opacity-60 hover:opacity-100"}>EN</span>
+          </a>
           <span className="hidden sm:block">
             <Link href="/site/contact" className="rp-btn !py-2.5">
-              Nous contacter
+              {t("Nous contacter")}
             </Link>
           </span>
           <button type="button" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="grid h-10 w-10 place-items-center lg:hidden">
@@ -77,7 +94,7 @@ export default function SiteNav() {
               onClick={() => setOpen(false)}
               className={`border-b border-white/10 py-3.5 text-lg font-bold ${path.startsWith(href) ? "text-rp-clay" : ""}`}
             >
-              {label}
+              {t(label)}
             </Link>
           ))}
           <a href={CONTACT.phoneFixedHref} className="mt-4 font-bold text-rp-clay">

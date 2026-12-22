@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CONTACT } from "./data";
+import { useT } from "./useT";
 
 /*
  * Indicative price grid (€ HT). These are PLACEHOLDER market ranges —
@@ -20,10 +21,11 @@ const OPTIONS = [
   { id: "iso", label: "Isolation par l'intérieur", perM2: [60, 120] },
 ] as const;
 
-const fmt = (n: number) =>
-  new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(n / 500) * 500);
+const fmtIn = (locale: string) => (n: number) =>
+  new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(Math.round(n / 500) * 500);
 
 export default function Estimator() {
+  const { t, lang } = useT();
   const [surface, setSurface] = useState(85);
   const [level, setLevel] = useState<(typeof LEVELS)[number]["id"]>("complete");
   const [bien, setBien] = useState<"Appartement" | "Maison">("Appartement");
@@ -46,11 +48,13 @@ export default function Estimator() {
     return [a, b];
   }, [surface, lv, opts]);
 
-  const optLabels = OPTIONS.filter((o) => opts.includes(o.id)).map((o) => o.label);
+  const fmt = fmtIn(lang === "en" ? "en-GB" : "fr-FR");
+  const ht = t("€ HT");
+  const optLabels = OPTIONS.filter((o) => opts.includes(o.id)).map((o) => t(o.label));
   const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
-    `Demande de devis — ${bien} ${surface} m²`,
+    `${t("Demande de devis")} — ${t(bien)} ${surface} m²`,
   )}&body=${encodeURIComponent(
-    `Bonjour,\n\nJe souhaite recevoir un devis détaillé pour le projet suivant :\n\n• Bien : ${bien}\n• Surface : ${surface} m²\n• Niveau : ${lv.label}\n• Postes : ${optLabels.join(", ") || "—"}\n• Estimation indicative du simulateur : ${fmt(lo)} – ${fmt(hi)} € HT\n\nAdresse du chantier :\nTéléphone :\n\nCordialement,`,
+    `${t("Bonjour,")}\n\n${t("Je souhaite recevoir un devis détaillé pour le projet suivant :")}\n\n• ${t("Bien")} : ${t(bien)}\n• ${t("Surface")} : ${surface} m²\n• ${t("Niveau")} : ${t(lv.label)}\n• ${t("Postes")} : ${optLabels.join(", ") || "—"}\n• ${t("Estimation indicative du simulateur")} : ${fmt(lo)} – ${fmt(hi)} ${ht}\n\n${t("Adresse du chantier :")}\n${t("Téléphone :")}\n\n${t("Cordialement,")}`,
   )}`;
 
   const toggle = (id: string) =>
@@ -60,7 +64,7 @@ export default function Estimator() {
     <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
       <div className="space-y-9">
         <fieldset>
-          <legend className="text-xs font-bold uppercase tracking-[0.14em] text-rp-mute">Type de bien</legend>
+          <legend className="text-xs font-bold uppercase tracking-[0.14em] text-rp-mute">{t("Type de bien")}</legend>
           <div className="mt-3 inline-flex border-2 border-rp-ink/15">
             {(["Appartement", "Maison"] as const).map((b) => (
               <button
@@ -70,7 +74,7 @@ export default function Estimator() {
                 onClick={() => setBien(b)}
                 className={`px-6 py-2.5 text-sm transition ${bien === b ? "bg-rp-clay font-bold text-rp-night" : "hover:bg-rp-ink/5"}`}
               >
-                {b}
+                {t(b)}
               </button>
             ))}
           </div>
@@ -79,7 +83,7 @@ export default function Estimator() {
         <div>
           <div className="flex items-baseline justify-between">
             <label htmlFor="rp-surface" className="text-xs font-bold uppercase tracking-[0.14em] text-rp-mute">
-              Surface à rénover
+              {t("Surface à rénover")}
             </label>
             <output htmlFor="rp-surface" className="text-5xl font-extrabold tabular-nums">
               {surface} <span className="text-xl">m²</span>
@@ -102,7 +106,7 @@ export default function Estimator() {
         </div>
 
         <fieldset>
-          <legend className="text-xs font-bold uppercase tracking-[0.14em] text-rp-mute">Niveau de rénovation</legend>
+          <legend className="text-xs font-bold uppercase tracking-[0.14em] text-rp-mute">{t("Niveau de rénovation")}</legend>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {LEVELS.map((l) => (
               <button
@@ -114,15 +118,15 @@ export default function Estimator() {
                   level === l.id ? "border-rp-clay bg-rp-clay/15" : "border-rp-ink/20 hover:border-rp-ink/50"
                 }`}
               >
-                <span className="block font-bold leading-snug">{l.label}</span>
-                <span className="mt-1 block text-sm opacity-70">{l.desc}</span>
+                <span className="block font-bold leading-snug">{t(l.label)}</span>
+                <span className="mt-1 block text-sm opacity-70">{t(l.desc)}</span>
               </button>
             ))}
           </div>
         </fieldset>
 
         <fieldset>
-          <legend className="text-xs font-bold uppercase tracking-[0.14em] text-rp-mute">Postes à ajouter</legend>
+          <legend className="text-xs font-bold uppercase tracking-[0.14em] text-rp-mute">{t("Postes à ajouter")}</legend>
           <div className="mt-3 flex flex-wrap gap-2.5">
             {OPTIONS.map((o) => {
               const on = opts.includes(o.id);
@@ -137,7 +141,7 @@ export default function Estimator() {
                   }`}
                 >
                   {on ? "✓ " : "+ "}
-                  {o.label}
+                  {t(o.label)}
                 </button>
               );
             })}
@@ -146,24 +150,23 @@ export default function Estimator() {
       </div>
 
       <aside className="self-start border-[3px] border-rp-clay bg-white p-7 sm:p-10 lg:sticky lg:top-24">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-rp-mute">Estimation indicative</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-rp-mute">{t("Estimation indicative")}</p>
         <p aria-live="polite" className="mt-4 text-[9.5vw] font-extrabold leading-none tabular-nums sm:text-5xl lg:text-[3.1vw]">
-          {fmt(lo)} <span className="text-rp-blush">–</span> {fmt(hi)} <span className="text-2xl">€ HT</span>
+          {fmt(lo)} <span className="text-rp-blush">–</span> {fmt(hi)} <span className="text-2xl">{ht}</span>
         </p>
         <dl className="mt-7 space-y-2 border-t border-rp-ink/10 pt-5 text-sm">
-          <div className="flex justify-between gap-4"><dt className="text-rp-mute">Bien</dt><dd>{bien} · {surface} m²</dd></div>
-          <div className="flex justify-between gap-4"><dt className="text-rp-mute">Niveau</dt><dd className="text-right">{lv.label}</dd></div>
-          <div className="flex justify-between gap-4"><dt className="text-rp-mute">Postes</dt><dd className="text-right">{optLabels.join(", ") || "—"}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-rp-mute">{t("Bien")}</dt><dd>{t(bien)} · {surface} m²</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-rp-mute">{t("Niveau")}</dt><dd className="text-right">{t(lv.label)}</dd></div>
+          <div className="flex justify-between gap-4"><dt className="text-rp-mute">{t("Postes")}</dt><dd className="text-right">{optLabels.join(", ") || "—"}</dd></div>
         </dl>
         <a
           href={mailto}
           className="rp-btn mt-7 !block text-center"
         >
-          Recevoir un devis précis
+          {t("Recevoir un devis précis")}
         </a>
         <p className="mt-4 text-xs leading-relaxed text-rp-mute">
-          Fourchette donnée à titre indicatif, sans valeur contractuelle. Seule une visite sur place permet d&apos;établir
-          un devis détaillé.
+          {t("Fourchette donnée à titre indicatif, sans valeur contractuelle. Seule une visite sur place permet d'établir un devis détaillé.")}
         </p>
       </aside>
     </div>

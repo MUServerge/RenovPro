@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import Link from "./Link";
+import { useT } from "./useT";
 import { useEffect, useRef, useState } from "react";
 import { ROOMS } from "./Apartment3D";
 import { CHAPTERS, SERVICES } from "./data";
@@ -11,6 +12,7 @@ const Apartment3D = dynamic(() => import("./Apartment3D"), { ssr: false });
 const SEGMENTS = CHAPTERS.length; // one screen of scroll per chapter
 
 export default function Story() {
+  const { t, lang } = useT();
   const wrap = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -82,29 +84,29 @@ export default function Story() {
           <div className="rp-veil-h absolute inset-0 lg:hidden" />
           <p className="rp-rise relative flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-white/60 sm:text-[11px]">
             <span className="h-px w-8 bg-rp-clay" />
-            Entreprise tous corps d&apos;état
+            {t("Entreprise tous corps d'état")}
           </p>
           <h1 className="relative mt-4 text-[11.5vw] font-extrabold leading-[0.98] tracking-[-0.02em] sm:text-7xl lg:mt-6 lg:text-[4.4vw]">
-            {["Construction", "et rénovation", "luxe et"].map((line, n) => (
+            {(lang === "en" ? ["Luxury and", "high-end", "construction"] : ["Construction", "et rénovation", "luxe et"]).map((line, n) => (
               <span key={line} className="rp-line">
                 <span style={{ animationDelay: `${0.1 + n * 0.09}s` }}>{line}</span>
               </span>
             ))}
             <span className="rp-line">
               <span className="text-rp-clay" style={{ animationDelay: ".37s" }}>
-                haut de gamme
+                {lang === "en" ? "and renovation" : "haut de gamme"}
               </span>
             </span>
           </h1>
           <p className="rp-rise relative mt-5 max-w-sm border-l-2 border-rp-clay pl-4 text-base text-white/75 [@media(max-height:700px)]:hidden sm:text-lg lg:mt-7 lg:[@media(max-height:700px)]:block" style={{ animationDelay: ".5s" }}>
-            Notre objectif est de délivrer un service cinq-étoiles
+            {t("Notre objectif est de délivrer un service cinq-étoiles")}
           </p>
           <div className="rp-rise pointer-events-auto relative mt-7 flex flex-wrap items-center gap-x-5 gap-y-4 sm:gap-x-7 lg:mt-9" style={{ animationDelay: ".62s" }}>
             <Link href="/site/contact" className="rp-btn">
-              Nous contacter
+              {t("Nous contacter")}
             </Link>
             <Link href="/site/realisations" className="group inline-flex items-center gap-3 text-sm font-bold">
-              <span className="underline decoration-rp-clay decoration-2 underline-offset-8">Nos réalisations</span>
+              <span className="underline decoration-rp-clay decoration-2 underline-offset-8">{t("Nos réalisations")}</span>
               <span aria-hidden className="transition-transform group-hover:translate-x-1.5">
                 →
               </span>
@@ -121,12 +123,12 @@ export default function Story() {
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt className="text-xl font-extrabold leading-none">{k}</dt>
-                  <dd className="mt-1.5 text-xs text-white/55">{v}</dd>
+                  <dd className="mt-1.5 text-xs text-white/55">{t(v)}</dd>
                 </div>
               ))}
             </dl>
             <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">
-              Défiler
+              {t("Défiler")}
               <span className="rp-cue" />
             </p>
           </div>
@@ -139,12 +141,12 @@ export default function Story() {
             <div key={chapter} className="rp-rise relative">
               <p className="flex items-center gap-3 text-xs font-bold text-white/60">
                 <span className="h-0.5 w-7 bg-rp-clay" />
-                Étape {chapter} / {SEGMENTS - 1}
+                {t("Étape")} {chapter} / {SEGMENTS - 1}
               </p>
-              <h2 className="mt-3 text-4xl font-extrabold leading-tight lg:text-[3.2vw]">{ch.t}</h2>
-              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/75 lg:text-lg">{ch.d}</p>
+              <h2 className="mt-3 text-4xl font-extrabold leading-tight lg:text-[3.2vw]">{t(ch.t)}</h2>
+              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/75 lg:text-lg">{t(ch.d)}</p>
               {ch.tags.length > 0 && (
-                <p className="mt-4 text-sm font-semibold text-rp-clay">{ch.tags.join("  ·  ")}</p>
+                <p className="mt-4 text-sm font-semibold text-rp-clay">{ch.tags.map(t).join("  ·  ")}</p>
               )}
 
               {free && (
@@ -160,12 +162,12 @@ export default function Story() {
                           focus === i ? "border-rp-clay bg-rp-clay text-rp-night" : "border-white/25 hover:border-white/70"
                         }`}
                       >
-                        {label}
+                        {t(label)}
                       </button>
                     ))}
                   </div>
                   <Link href="/site/estimation" className="rp-btn mt-6">
-                    Estimer mon projet
+                    {t("Estimer mon projet")}
                   </Link>
                 </div>
               )}
@@ -186,7 +188,7 @@ export default function Story() {
                     on ? "text-white" : "text-white/35 hover:text-white/80"
                   }`}
                 >
-                  <span className={on ? "" : "opacity-0 transition group-hover:opacity-100"}>{c.t}</span>
+                  <span className={on ? "" : "opacity-0 transition group-hover:opacity-100"}>{t(c.t)}</span>
                   <span className={`block h-px transition-all ${on ? "h-0.5 w-10 bg-rp-clay" : "w-5 bg-current"}`} />
                 </button>
               </li>
@@ -198,12 +200,12 @@ export default function Story() {
         </div>
         {gl && pct < 100 && (
           <p className="pointer-events-none absolute right-5 top-24 text-xs font-semibold text-white/60 lg:right-[3vw]">
-            Chargement de la maquette 3D… {pct} %
+            {t("Chargement de la maquette 3D…")} {pct} %
           </p>
         )}
         {free && (
           <p className="pointer-events-none absolute right-5 top-20 text-[11px] font-semibold text-white/50 lg:bottom-8 lg:right-[3vw] lg:top-auto">
-            ↻ Glissez pour faire tourner
+            ↻ {t("Glissez pour faire tourner")}
           </p>
         )}
       </div>

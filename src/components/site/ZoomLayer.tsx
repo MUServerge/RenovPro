@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { useT } from "./useT";
 
 type Item = { src: string; video: boolean; label: string };
 
@@ -11,6 +12,7 @@ type Item = { src: string; video: boolean; label: string };
  * layout; arrows and swipe move through the items of the current page.
  */
 export default function ZoomLayer() {
+  const { t } = useT();
   const [items, setItems] = useState<Item[]>([]);
   const [at, setAt] = useState(-1);
   const path = usePathname();
@@ -58,7 +60,7 @@ export default function ZoomLayer() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={it.label || "Agrandissement"}
+      aria-label={it.label || t("Agrandissement")}
       className="rp-zoomlayer fixed inset-0 z-[70] flex flex-col bg-rp-night/95 backdrop-blur"
       onClick={() => setAt(-1)}
       onTouchStart={(e) => (x0 = e.touches[0].clientX)}
@@ -74,7 +76,7 @@ export default function ZoomLayer() {
           </span>
           {it.label && <span className="ml-4 text-white/80">{it.label}</span>}
         </p>
-        <button type="button" aria-label="Fermer" className={btn} onClick={() => setAt(-1)}>
+        <button type="button" aria-label={t("Fermer")} className={btn} onClick={() => setAt(-1)}>
           ✕
         </button>
       </div>
@@ -98,7 +100,7 @@ export default function ZoomLayer() {
           <>
             <button
               type="button"
-              aria-label="Précédent"
+              aria-label={t("Précédent")}
               className={`${btn} absolute left-3 top-1/2 hidden -translate-y-1/2 lg:grid`}
               onClick={(e) => {
                 e.stopPropagation();
@@ -109,7 +111,7 @@ export default function ZoomLayer() {
             </button>
             <button
               type="button"
-              aria-label="Suivant"
+              aria-label={t("Suivant")}
               className={`${btn} absolute right-3 top-1/2 hidden -translate-y-1/2 lg:grid`}
               onClick={(e) => {
                 e.stopPropagation();

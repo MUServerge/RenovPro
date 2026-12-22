@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import GLPhoto from "./GLPhoto";
+import { useT } from "./useT";
 
 const STOPS = [
   { title: "Matières & détails", img: "show-2" },
@@ -15,6 +16,7 @@ const num = (n: number) => String(n + 1).padStart(2, "0");
  * and swap it. Small screens: each theme carries its own photo.
  */
 export default function ShowroomTour() {
+  const { t } = useT();
   const [active, setActive] = useState(0);
   const host = useRef<HTMLDivElement>(null);
 
@@ -38,9 +40,9 @@ export default function ShowroomTour() {
             <GLPhoto
               key={s.img}
               src={`/site/${s.img}.jpg`}
-              alt={`Showroom Renov PRO — ${s.title}`}
+              alt={`Showroom Renov PRO — ${t(s.title)}`}
               data-zoom={`/site/${s.img}.jpg`}
-              data-zoom-label={s.title}
+              data-zoom-label={t(s.title)}
               className={`!absolute inset-0 transition-all duration-700 ${n === active ? "" : "pointer-events-none scale-[0.96] opacity-0"}`}
             />
           ))}
@@ -64,13 +66,13 @@ export default function ShowroomTour() {
               {num(n)}
             </span>
             <h3 className={`mt-2 text-3xl font-extrabold leading-tight transition-opacity duration-500 lg:text-[3.2vw] ${n === active ? "" : "lg:opacity-30"}`}>
-              {s.title}
+              {t(s.title)}
             </h3>
             <GLPhoto
               src={`/site/${s.img}.jpg`}
-              alt={`Showroom Renov PRO — ${s.title}`}
+              alt={`Showroom Renov PRO — ${t(s.title)}`}
               data-zoom={`/site/${s.img}.jpg`}
-              data-zoom-label={s.title}
+              data-zoom-label={t(s.title)}
               className="mt-6 aspect-[4/3] lg:hidden"
             />
           </li>

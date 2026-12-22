@@ -97,3 +97,11 @@ src/app/dashboard        worker dashboard
 src/app/admin            admin dashboard + /admin/workers/[id]
 src/components/Tracker.tsx   the ported prototype UI (KPIs, journal, payments)
 ```
+
+### Languages of the public site
+
+French is the source language; English lives under `/site/en/…` (the middleware
+rewrites those addresses to the same pages and tells them to render in English).
+All English texts are in `src/components/site/en.ts`, keyed by the French
+original — edit the right-hand side to change a wording. A French text with no
+entry there is shown in French.

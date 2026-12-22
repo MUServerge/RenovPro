@@ -3,12 +3,14 @@ import OpenNow, { Hours } from "@/components/site/OpenNow";
 import Reveal from "@/components/site/Reveal";
 import ShowroomTour from "@/components/site/ShowroomTour";
 import { CONTACT } from "@/components/site/data";
+import Link from "@/components/site/Link";
+import { getT, pageMeta } from "@/components/site/i18n-server";
 import { Cta, Rail } from "@/components/site/ui";
-import Link from "next/link";
 
-export const metadata = { title: "Showroom" };
+export const generateMetadata = pageMeta("Showroom");
 
-export default function ShowroomPage() {
+export default async function ShowroomPage() {
+  const { t } = await getT();
   const [street, city] = CONTACT.address.split(", ");
   return (
     <>
@@ -21,30 +23,30 @@ export default function ShowroomPage() {
             <OpenNow className="rp-rise mb-6 text-white" />
             <h1 className="text-[12vw] font-extrabold leading-[1.02] tracking-[-0.01em] lg:text-[5.2vw]">
               <span className="rp-line">
-                <span>Le showroom</span>
+                <span>{t("Le showroom")}</span>
               </span>
               <span className="rp-line">
                 <span className="text-rp-clay">Renov PRO</span>
               </span>
             </h1>
             <p className="rp-rise mt-6 max-w-md border-l-2 border-rp-clay pl-4 text-white/75 lg:text-lg">
-              Un espace pensé pour imaginer, comparer et concevoir des intérieurs haut de gamme sur mesure.
+              {t("Un espace pensé pour imaginer, comparer et concevoir des intérieurs haut de gamme sur mesure.")}
             </p>
             <div className="rp-rise mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" className="rp-btn">
-                Voir l&apos;itinéraire
+                {t("Voir l'itinéraire")}
               </a>
               <a href="#infos" className="text-sm font-bold underline decoration-rp-clay decoration-2 underline-offset-8">
-                Horaires et adresse ↓
+                {t("Horaires et adresse")} ↓
               </a>
             </div>
           </div>
           <div className="relative">
             <GLPhoto
               src="/site/show-1.jpg"
-              alt="Façade du showroom Renov PRO"
+              alt={t("Façade du showroom Renov PRO")}
               data-zoom="/site/show-1.jpg"
-              data-zoom-label="Façade du showroom"
+              data-zoom-label={t("Façade du showroom")}
               className="aspect-[1300/925]"
               eager
             />
@@ -58,11 +60,10 @@ export default function ShowroomPage() {
 
       {/* what is inside */}
       <section className="relative bg-rp-cream px-5 py-16 lg:px-[6vw] lg:py-[12vh]">
-        <Rail label="À découvrir" />
+        <Rail label={t("À découvrir")} />
         <Reveal>
           <p className="max-w-3xl text-2xl font-extrabold leading-snug lg:mb-[4vh] lg:text-[2.6vw] lg:leading-[1.2]">
-            Découvrez un espace dédié aux matériaux haut de gamme, à l&apos;inspiration et à l&apos;accompagnement personnalisé pour vos
-            rénovations.
+            {t("Découvrez un espace dédié aux matériaux haut de gamme, à l'inspiration et à l'accompagnement personnalisé pour vos rénovations.")}
           </p>
         </Reveal>
         <ShowroomTour />
@@ -70,27 +71,27 @@ export default function ShowroomPage() {
 
       {/* practical */}
       <section id="infos" className="rp-dark relative scroll-mt-20 px-5 py-16 lg:px-[6vw] lg:py-[14vh]">
-        <Rail label="Infos pratiques" />
+        <Rail label={t("Infos pratiques")} />
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-[8vw]">
           <Reveal>
             <p className="mb-5 flex items-center gap-4 text-sm font-bold text-white/60">
               <span className="h-0.5 w-10 bg-rp-clay" />
-              Adresse
+              {t("Adresse")}
             </p>
-            <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" data-cursor="Plan" className="group block">
+            <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" data-cursor={t("Plan")} className="group block">
               <span className="block text-3xl font-extrabold leading-tight transition group-hover:text-rp-clay lg:text-[3.4vw]">{street}</span>
               <span className="mt-2 block text-xl font-semibold text-white/60 lg:text-[1.7vw]">{city}</span>
             </a>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href={CONTACT.mapsHref} target="_blank" rel="noopener noreferrer" className="rp-btn">
-                Voir l&apos;itinéraire
+                {t("Voir l'itinéraire")}
               </a>
               <Link href="/site/contact" className="rp-btn-line">
-                Prendre rendez-vous
+                {t("Prendre rendez-vous")}
               </Link>
             </div>
             <p className="mt-10 text-sm text-white/60">
-              Une question avant de venir ?{" "}
+              {t("Une question avant de venir ?")}{" "}
               <a href={CONTACT.phoneFixedHref} className="font-bold text-white underline decoration-rp-clay decoration-2 underline-offset-4">
                 {CONTACT.phoneFixed}
               </a>
@@ -100,7 +101,7 @@ export default function ShowroomPage() {
             <div className="mb-5 flex items-center justify-between gap-4">
               <p className="flex items-center gap-4 text-sm font-bold text-white/60">
                 <span className="h-0.5 w-10 bg-rp-clay" />
-                Horaires
+                {t("Horaires")}
               </p>
               <OpenNow />
             </div>

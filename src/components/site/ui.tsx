@@ -1,5 +1,6 @@
-import Link from "next/link";
+import Link from "./Link";
 import Reveal from "./Reveal";
+import { getT } from "./i18n-server";
 
 export const pad = "relative overflow-hidden px-5 py-20 sm:py-28 lg:px-[6vw]";
 
@@ -24,7 +25,7 @@ export const Rail = ({ label }: { label: string }) => (
 );
 
 // Dark header of an inner page.
-export function PageHero({
+export async function PageHero({
   ghost,
   title,
   trail,
@@ -39,6 +40,7 @@ export function PageHero({
   video?: string; // background clip, file name in /public/site/video without extension
   children?: React.ReactNode;
 }) {
+  const { t } = await getT();
   return (
     <section className={`rp-dark relative overflow-hidden px-5 pb-14 lg:px-[6vw] lg:pb-20 ${img || video ? "pt-[34vh] lg:pt-[44vh]" : "pt-[140px] lg:pt-[190px]"}`}>
       {video ? (
@@ -51,9 +53,9 @@ export function PageHero({
       ) : null}
       {(img || video) && <div className="rp-hero-veil absolute inset-0" />}
       {!(img || video) && <span className="rp-ghost !top-[110px] lg:!left-[5vw] lg:!top-[120px]">{ghost}</span>}
-      <nav aria-label="Fil d'Ariane" className="rp-rise relative flex flex-wrap items-center gap-2 text-xs font-semibold text-white/50">
+      <nav aria-label={t("Fil d'Ariane")} className="rp-rise relative flex flex-wrap items-center gap-2 text-xs font-semibold text-white/50">
         <Link href="/site" className="hover:text-white">
-          Accueil
+          {t("Accueil")}
         </Link>
         <span aria-hidden>/</span>
         {trail && (
@@ -92,20 +94,21 @@ export const More = ({ href, children, dark }: { href: string; children: React.R
 );
 
 // Closing call to action shared by inner pages.
-export function Cta() {
+export async function Cta() {
+  const { t } = await getT();
   return (
     <section className="bg-rp-cream px-5 py-16 lg:px-[6vw] lg:py-20">
       <Reveal className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center">
         <div>
-          <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-[2.6vw]">Parlons de votre projet</h2>
-          <p className="mt-3 max-w-xl text-lg text-rp-mute">Nous aimerions être à votre écoute.</p>
+          <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-[2.6vw]">{t("Parlons de votre projet")}</h2>
+          <p className="mt-3 max-w-xl text-lg text-rp-mute">{t("Nous aimerions être à votre écoute.")}</p>
         </div>
         <div className="flex flex-wrap gap-4">
           <Link href="/site/contact" className="rp-btn">
-            Nous contacter
+            {t("Nous contacter")}
           </Link>
           <Link href="/site/estimation" className="rp-btn-line">
-            Estimer mon projet
+            {t("Estimer mon projet")}
           </Link>
         </div>
       </Reveal>

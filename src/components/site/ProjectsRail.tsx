@@ -1,12 +1,14 @@
 "use client";
 
-import Link from "next/link";
+import Link from "./Link";
 import { useEffect, useRef } from "react";
 import GLPhoto from "./GLPhoto";
 import { PROJECTS } from "./data";
+import { useT } from "./useT";
 
 // Desktop: vertical scroll drives a horizontal rail. Mobile: native swipe.
 export default function ProjectsRail() {
+  const { t } = useT();
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -42,9 +44,9 @@ export default function ProjectsRail() {
           <div className="relative flex items-end justify-between gap-6">
             <h2 className="flex items-center gap-4 text-3xl font-extrabold sm:text-4xl lg:text-[2.6vw]">
               <span className="h-1 w-10 bg-rp-clay" />
-              Nos réalisations
+              {t("Nos réalisations")}
             </h2>
-            <p className="hidden pb-1 text-xs font-semibold text-white/50 lg:block">Continuez à défiler →</p>
+            <p className="hidden pb-1 text-xs font-semibold text-white/50 lg:block">{t("Continuez à défiler")} →</p>
           </div>
         </div>
 
@@ -63,14 +65,14 @@ export default function ProjectsRail() {
                 </span>
                 <div>
                   <h3 className="text-3xl font-extrabold leading-tight lg:text-[2.4vw]">
-                    Projet <span className="text-rp-clay">{p.place}</span>
+                    {t("Projet")} <span className="text-rp-clay">{p.place}</span>
                   </h3>
-                  <p className="mt-3 max-w-sm text-white/70">{p.text}</p>
+                  <p className="mt-3 max-w-sm text-white/70">{t(p.text)}</p>
                   <Link
                     href={`/site/realisations/${p.key}`}
                     className="group mt-5 inline-flex items-center gap-3 text-sm font-bold underline decoration-rp-clay decoration-2 underline-offset-8"
                   >
-                    Voir le projet
+                    {t("Voir le projet")}
                     <span aria-hidden className="transition-transform group-hover:translate-x-1.5">
                       →
                     </span>
@@ -79,15 +81,15 @@ export default function ProjectsRail() {
               </div>
               <figure className="relative order-1 h-[52vh] overflow-hidden lg:order-2 lg:h-[64vh]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <GLPhoto src={`/site/${p.key}-1.jpg`} alt={p.caps[0]} className="h-full" />
-                <figcaption className="absolute bottom-0 left-0 bg-rp-night/80 px-3 py-1.5 text-xs font-semibold">{p.caps[0]}</figcaption>
+                <GLPhoto src={`/site/${p.key}-1.jpg`} alt={t(p.caps[0])} className="h-full" />
+                <figcaption className="absolute bottom-0 left-0 bg-rp-night/80 px-3 py-1.5 text-xs font-semibold">{t(p.caps[0])}</figcaption>
               </figure>
               <div className="order-3 grid grid-cols-2 gap-4 lg:grid-cols-1 lg:gap-[2vw]">
                 {[2, 3].map((k) => (
                   <figure key={k} className="relative h-[24vh] overflow-hidden lg:h-auto">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <GLPhoto src={`/site/${p.key}-${k}.jpg`} alt={p.caps[k - 1]} className="h-full lg:!absolute lg:inset-0" />
-                    <figcaption className="absolute bottom-0 left-0 bg-rp-night/80 px-2.5 py-1 text-[11px] font-semibold">{p.caps[k - 1]}</figcaption>
+                    <GLPhoto src={`/site/${p.key}-${k}.jpg`} alt={t(p.caps[k - 1])} className="h-full lg:!absolute lg:inset-0" />
+                    <figcaption className="absolute bottom-0 left-0 bg-rp-night/80 px-2.5 py-1 text-[11px] font-semibold">{t(p.caps[k - 1])}</figcaption>
                   </figure>
                 ))}
               </div>
